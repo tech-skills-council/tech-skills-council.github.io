@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; connect-src 'self' https://*.supabase.co https://challenges.cloudflare.com; form-action 'self' https://accounts.google.com https://*.supabase.co">
 <title>Register — Tech &amp; Skills Council</title>
-<meta name="description" content="Become a member of the Tech &amp; Skills Council — registration takes two minutes online. Open to pathway students at Anurag University, Chitkara University, Rajalakshmi Engineering College and Shiv Nadar University. Orientation, the club's opening session, has moved to next week — date to be announced.">
+<meta name="description" content="Become a member of the Tech &amp; Skills Council — registration takes two minutes online. Open to pathway students at Anurag University, Chitkara University, Rajalakshmi Engineering College and Shiv Nadar University. Orientation, the club's opening session, is on Wednesday, 30 September, online.">
 <meta name="theme-color" content="#8C1D40">
 <meta property="og:title" content="Register — Tech &amp; Skills Council">
-<meta property="og:description" content="Become a member of the Tech &amp; Skills Council. Orientation, the opening session, has moved to next week — date to be announced.">
+<meta property="og:description" content="Become a member of the Tech &amp; Skills Council. Orientation, the opening session, is on Wednesday, 30 September, online.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://tech-skills-council.github.io/assets/img/posters/tsc-poster1.png">
 <meta property="og:url" content="https://tech-skills-council.github.io/launch.html">
@@ -56,7 +56,7 @@
       room: what the club is, what it runs this year, and a live Q&amp;A with a senior from our own batch,
       joining live from Arizona State University. Nothing to prepare, nothing to install.
     </p>
-    <p class="hero-note" id="date-note">Orientation has moved to next week — date and time to be announced. The joining link is emailed to you after you register.</p>
+    <p class="hero-note" id="date-note">Orientation: Wednesday, 30 September — online. The joining link is emailed to you after you register.</p>
   </div>
 </header>
 
@@ -64,12 +64,11 @@
 <section>
   <div class="wrap form-wrap">
     <div class="auth-gate" style="margin-bottom:26px">
-      <span class="auth-eyebrow">Schedule update</span>
-      <h3>Orientation has moved to next week</h3>
+      <span class="auth-eyebrow ok">Date confirmed</span>
+      <h3 id="orientation-when">Orientation: Wednesday, 30 September</h3>
       <p>
-        With exams running across campuses this week, we're pushing Orientation back to give everyone room to
-        focus. The exact date and time will be announced shortly by email — but registration is open now, and
-        you can become a member today; nothing about that changes.
+        Held online, so all four universities are in the same room. Register below and the joining link
+        is emailed to you before the session.
       </p>
     </div>
 
@@ -244,6 +243,9 @@
   (function () {
     var cfg = window.TSC_CONFIG || {};
     if (cfg.LAUNCH_DATE_LABEL) {
+      var when = document.getElementById('orientation-when');
+      if (when) when.textContent = 'Orientation: ' + cfg.LAUNCH_DATE_LABEL.replace(/,? 20\d\d$/, '') +
+        (cfg.LAUNCH_TIME_LABEL ? ' · ' + cfg.LAUNCH_TIME_LABEL : '');
       document.getElementById('date-note').textContent =
         cfg.LAUNCH_DATE_LABEL + (cfg.LAUNCH_TIME_LABEL ? ' · ' + cfg.LAUNCH_TIME_LABEL : '') +
         ' — online. The joining link is emailed to you after you register.';

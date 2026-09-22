@@ -15,19 +15,17 @@ window.TSC_CONFIG = {
   SITE_URL: 'https://tech-skills-council.github.io',
 
   // ---- Launch Day ----------------------------------------------------
-  // Postponed 17 September 2026 — was Friday 18 September, 9:00 PM IST.
-  // Pushed back a week with exams running across campuses; the new date
-  // goes here the moment it's confirmed. Everything below is written into
-  // the page at runtime, so this file is the single place to change it.
-  // Leave LAUNCH_DATE_LABEL empty and the site says "to be announced"
-  // everywhere, including both posters and the postponement notice.
-  LAUNCH_DATE_LABEL: '',
+  // Confirmed 22 September 2026: Wednesday 30 September, online.
+  // Everything below is written into the page at runtime, so this file is
+  // the single place to change it.
+  LAUNCH_DATE_LABEL: 'Wednesday, 30 September 2026',
 
   // Short form used where the full date will not fit (poster caption,
   // narrow stat cells). Leave empty to fall back to the full label.
-  LAUNCH_DATE_SHORT: '',
+  LAUNCH_DATE_SHORT: '30 Sep 2026',
 
-  // Start time, e.g. '2:00 PM'. Empty until confirmed.
+  // Start time, e.g. '9:00 PM IST'. Left empty until confirmed — the site
+  // simply omits it rather than showing a wrong time.
   LAUNCH_TIME_LABEL: '',
 
   // How long the session runs, as displayed. Launch Day is an opening

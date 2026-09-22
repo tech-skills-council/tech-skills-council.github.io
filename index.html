@@ -183,12 +183,12 @@
         </div>
 
         <div class="auth-gate reveal" style="margin-bottom:26px">
-          <span class="auth-eyebrow">Schedule update</span>
-          <h3>Orientation has moved to next week</h3>
+          <span class="auth-eyebrow ok">Date confirmed</span>
+          <h3 id="orientation-when">Orientation: Wednesday, 30 September</h3>
           <p>
-            With exams running across all four campuses this week, we're pushing Orientation back to give
-            everyone room to focus — the exact date and time will be announced shortly. Membership registration
-            is open in the meantime, so there's no need to wait to join.
+            Held online, so students at all four universities are in the same room. The joining link is
+            emailed to everyone registered before the session — if you haven't registered yet, it takes
+            two minutes.
           </p>
         </div>
 
@@ -464,7 +464,7 @@
     <div class="posters">
       <div class="poster reveal">
         <a href="assets/img/posters/tsc-poster1.png" download>
-          <img src="assets/img/posters/tsc-poster1.png" alt="Orientation poster — online, date to be announced" width="1055" height="1491" loading="lazy" decoding="async">
+          <img src="assets/img/posters/tsc-poster1.png" alt="Orientation poster — online, Wednesday 30 September" width="1055" height="1491" loading="lazy" decoding="async">
         </a>
         <div class="cap">
           <h4>Launch Day</h4>
@@ -637,6 +637,11 @@
     var date = document.getElementById('launch-date');
     if (date && cfg.LAUNCH_DATE_LABEL && cfg.LAUNCH_DATE_LABEL !== 'Date to be announced') {
       date.textContent = cfg.LAUNCH_DATE_LABEL;
+    }
+    var when = document.getElementById('orientation-when');
+    if (when && cfg.LAUNCH_DATE_LABEL) {
+      when.textContent = 'Orientation: ' + cfg.LAUNCH_DATE_LABEL.replace(/,? 20\d\d$/, '') +
+        (cfg.LAUNCH_TIME_LABEL ? ' · ' + cfg.LAUNCH_TIME_LABEL : '');
     }
     var dur = document.getElementById('launch-duration');
     if (dur && cfg.LAUNCH_DURATION_LABEL) {
