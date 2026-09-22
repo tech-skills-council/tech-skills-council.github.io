@@ -60,6 +60,14 @@ const ALLOWED_HOSTNAMES = [
   "127.0.0.1",
 ];
 
+/* Whether council applications are open. The site hides the form when this is
+   off, but that is cosmetic: the markup is still in the page and anyone can
+   un-hide it from a console. This is the copy that actually decides, so a
+   submission posted straight at the endpoint while applications are closed is
+   refused rather than stored. Defaults to closed. */
+const COUNCIL_OPEN =
+  (Deno.env.get("COUNCIL_APPLICATIONS_OPEN") ?? "false").trim().toLowerCase() === "true";
+
 const RATE_WINDOW_MINUTES = 10;
 /* Campus networks put hundreds of students behind a single public IP, and a
    poster or a live announcement can send a whole lecture hall to the form at
@@ -447,6 +455,10 @@ Deno.serve(async (req: Request) => {
 
   const form = str(body.form, 16);
   if (form !== "launch" && form !== "council") return json({ error: "unknown_form" }, 400, headers);
+
+  if (form === "council" && !COUNCIL_OPEN) {
+    return json({ error: "applications_closed" }, 403, headers);
+  }
 
   /* Sign-in gate. Off by default, so the endpoint behaves exactly as it did
      before unless REQUIRE_LOGIN is explicitly turned on. */

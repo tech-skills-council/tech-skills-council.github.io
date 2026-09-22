@@ -335,6 +335,12 @@
           return;
         }
         if (r.status === 403) {
+          if (r.body && r.body.error === 'applications_closed') {
+            say('bad', 'Council applications are closed at the moment. ' +
+                       'They reopen after orientation \u2014 register for orientation and ' +
+                       'we will announce the date there.');
+            return;
+          }
           if (r.body && r.body.error === 'email_not_allowed') {
             say('bad', 'That Google account is not on the approved pathway list. ' +
                        'Sign in with your university address, or email ' +
