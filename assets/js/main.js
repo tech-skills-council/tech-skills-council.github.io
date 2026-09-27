@@ -80,7 +80,7 @@
   }
 
   function boot() {
-    initLoader();
+    /* opening animation removed — it delayed the page by ~2.5s on first visit */
     initReveal();
     initTicker();
     var y = document.getElementById('year');
