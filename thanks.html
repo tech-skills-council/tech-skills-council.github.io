@@ -30,9 +30,9 @@
     </a>
     <div class="nav-links">
       <a href="index.html#programme">Programme</a>
-      <a href="index.html#launch">Launch Day</a>
+      <a href="index.html#launch">Orientation</a>
       <a href="index.html#faq">FAQ</a>
-      <a class="btn" href="launch.html">Register for Launch Day</a>
+      <a class="btn" href="launch.html">Register for Orientation</a>
     </div>
   </div>
 </nav>
@@ -84,7 +84,7 @@
     </div>
     <div class="stat-row" style="grid-template-columns:1fr">
       <div class="stat"><div class="k">4</div><div class="v">Partner universities on the pathway — Anurag University, Chitkara University, Rajalakshmi Engineering College, Shiv Nadar University</div></div>
-      <div class="stat"><div class="k">$0</div><div class="v">Cost to members — membership, tracks and Launch Day are free</div></div>
+      <div class="stat"><div class="k">$0</div><div class="v">Cost to members — membership, tracks and Orientation are free</div></div>
     </div>
   </div>
 </section>
@@ -102,7 +102,7 @@
     <div class="f-col">
       <h5>Council</h5>
       <a href="index.html#programme">Programme</a>
-      <a href="index.html#launch">Launch Day</a>
+      <a href="index.html#launch">Orientation</a>
       <a href="index.html#tiers">Membership</a>
       <a href="council.html">Apply to the council</a>
     </div>
@@ -148,7 +148,7 @@
       var cfg = window.TSC_CONFIG || {};
       var when = cfg.LAUNCH_DATE_LABEL || '';
       titleEl.textContent = "You're registered.";
-      ledeEl.textContent = 'Your Launch Day registration is in' +
+      ledeEl.textContent = 'Your Orientation registration is in' +
         (email ? ', ' + email : '') + '. ' +
         (when
           ? 'Orientation is ' + when + (cfg.LAUNCH_TIME_LABEL ? ', ' + cfg.LAUNCH_TIME_LABEL : '') + '. It runs online — the joining link is emailed to you before the session.'
@@ -156,7 +156,7 @@
       tagEl.textContent = 'Registered';
       nextHead.textContent = when ? 'Before the day' : 'While you wait for the date';
       if (noteEl) {
-        noteEl.textContent = 'Online, roughly two hours. Nothing to prepare, nothing to install.';
+        noteEl.textContent = 'Online, about 50 minutes. Nothing to prepare, nothing to install.';
       }
     }
   })();

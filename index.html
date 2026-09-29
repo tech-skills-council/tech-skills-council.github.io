@@ -21,8 +21,6 @@
 </head>
 <body>
 
-</div>
-
 <!-- nav -->
 <nav class="nav">
   <div class="wrap">
@@ -38,7 +36,7 @@
     </a>
     <div class="nav-links">
       <a href="#programme">Programme</a>
-      <a href="#launch">Launch Day</a>
+      <a href="#launch">Orientation</a>
       <a href="#council">Council</a>
       <a href="#posters">Posters</a>
       <a href="#faq">FAQ</a>
@@ -56,7 +54,7 @@
 
     <p class="hero-motto"><span>Learn by Building</span></p>
 
-    <p class="hero-date">Orientation &mdash; Wednesday, 30 September &middot; online</p>
+    <p class="hero-date" id="hero-date">Orientation &middot; date to be announced</p>
 
     <p class="hero-lede">A cohort on the same route, real technical practice, and work that stands on its own.</p>
 
@@ -159,7 +157,7 @@
         <div class="sec-head reveal">
           <span class="eyebrow">03 — First event</span>
           <h2>Orientation</h2>
-          <p>One hour, online, all four universities in the same room. What the club is, what runs this year, and a game with prizes.</p>
+          <p>About 50 minutes, online, all four universities in the same room. What the club is, what runs this year, and a game with prizes.</p>
         </div>
 
         <div class="auth-gate reveal" style="margin-bottom:26px">
@@ -205,7 +203,7 @@
           <h3 style="font-size:19px;margin-bottom:14px">What to expect</h3>
           <ul class="ticks">
             <li><b>Fully online</b> — the joining link is emailed to you after you register.</li>
-            <li><b>Pathway students only</b>, for now — you sign in with your university email to register.</li>
+            <li><b>Pathway students only</b>, for now — you register with your university email.</li>
             <li><b>No prerequisites</b> — nothing to install, nothing to prepare, no experience assumed.</li>
             <li><b>The people on your route</b> — students on the same pathway at three other universities.</li>
           </ul>
@@ -328,8 +326,8 @@
 
     <div class="cal">
       <div class="m flag"><span class="mo">August</span><p>Founding cohort recruitment across partner universities; Coding Foundations and Skill Track enrolment opens.</p></div>
-      <div class="m"><span class="mo">September</span><p>Coding Foundations cohort #1 begins; first Skill Track cohort begins; weekly Build Nights start.</p></div>
-      <div class="m"><span class="mo">October</span><p>Certification Cohort #1 begins; first Industry Build Talk.</p></div>
+      <div class="m"><span class="mo">September</span><p>Registration opens; Orientation on 30 September.</p></div>
+      <div class="m"><span class="mo">October</span><p>Coding Foundations cohort #1 begins; first Skill Track cohort begins; weekly Build Nights start; Certification Cohort #1 begins; first Industry Build Talk.</p></div>
       <div class="m"><span class="mo">November</span><p>Alumni mentor series; Certification Showcase.</p></div>
       <div class="m"><span class="mo">December</span><p>Skill Track #1 projects ship; portfolio reviews begin.</p></div>
       <div class="m"><span class="mo">January</span><p>Coding Foundations cohort #2; Skill Track cohort #2; technical interview prep series.</p></div>
@@ -433,10 +431,10 @@
     <div class="posters">
       <div class="poster reveal">
         <a href="assets/img/posters/tsc-poster1.png" download>
-          <img src="assets/img/posters/tsc-poster1.png" alt="Orientation poster — online, Wednesday 30 September" width="1055" height="1491" loading="lazy" decoding="async">
+          <img src="assets/img/posters/tsc-poster1.png" alt="Orientation poster — online, Wednesday 30 September, 7:00 PM IST" width="1055" height="1491" loading="lazy" decoding="async">
         </a>
         <div class="cap">
-          <h4>Launch Day</h4>
+          <h4>Orientation</h4>
           <span><a href="assets/img/posters/tsc-poster1.png" download>Download A4 →</a></span>
         </div>
       </div>
@@ -497,8 +495,8 @@
         <p>No. It is independent and spans all four universities equally.</p>
       </details>
       <details>
-        <summary>What actually happens at Launch Day?</summary>
-        <p>The club’s opening session. About an hour, online: what we run this year, and a game with prizes.</p>
+        <summary>What actually happens at Orientation?</summary>
+        <p>The club’s opening session. About 50 minutes, online: what we run this year, and a game with prizes.</p>
       </details>
       <details>
         <summary>Do I need to bring or install anything?</summary>
@@ -506,7 +504,7 @@
       </details>
       <details>
         <summary>What does it cost?</summary>
-        <p>Nothing. Membership, Skill Tracks, Build Nights and Launch Day are free to students on the pathway.</p>
+        <p>Nothing. Membership, Skill Tracks, Build Nights and Orientation are free to students on the pathway.</p>
       </details>
       <details>
         <summary>How much time does it take?</summary>
@@ -563,7 +561,7 @@
     <div class="f-col">
       <h5>Council</h5>
       <a href="#programme">Programme</a>
-      <a href="#launch">Launch Day</a>
+      <a href="#launch">Orientation</a>
       <a href="#benefits">Benefits</a>
       <a href="#tiers">Membership</a>
     </div>
@@ -596,6 +594,11 @@
 <script>
   (function () {
     var cfg = window.TSC_CONFIG || {};
+    var heroDate = document.getElementById('hero-date');
+    if (heroDate && cfg.LAUNCH_DATE_LABEL) {
+      heroDate.textContent = 'Orientation · ' + cfg.LAUNCH_DATE_LABEL.replace(/,? 20\d\d$/, '') +
+        (cfg.LAUNCH_TIME_LABEL ? ' · ' + cfg.LAUNCH_TIME_LABEL : '') + ' · online';
+    }
     var date = document.getElementById('launch-date');
     if (date && cfg.LAUNCH_DATE_LABEL && cfg.LAUNCH_DATE_LABEL !== 'Date to be announced') {
       date.textContent = cfg.LAUNCH_DATE_LABEL;
@@ -619,13 +622,13 @@
        doesn't invite people into a form that just shows a closed notice. */
     if (!cfg.COUNCIL_APPLICATIONS_OPEN) {
       var joinNote = document.getElementById('join-note');
-      if (joinNote) joinNote.textContent = 'Launch Day is open now. Council applications open after Orientation.';
+      if (joinNote) joinNote.textContent = 'Registration is open now. Council applications open after Orientation.';
 
       var councilCopy = document.getElementById('join-council-copy');
       if (councilCopy) councilCopy.textContent =
         'Opening soon. Three working teams — Tech, Marketing and Operations — plus board seats for the partner ' +
         'campuses: the group that decides what the council actually does. Seats open once the founding cohort has ' +
-        'launched; come to Launch Day first.';
+        'launched; come to Orientation first.';
 
       var councilCta = document.getElementById('join-council-cta');
       if (councilCta) councilCta.textContent = 'Learn more →';

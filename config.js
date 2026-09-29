@@ -24,13 +24,13 @@ window.TSC_CONFIG = {
   // narrow stat cells). Leave empty to fall back to the full label.
   LAUNCH_DATE_SHORT: '30 Sep 2026',
 
-  // Start time, e.g. '9:00 PM IST'. Left empty until confirmed — the site
-  // simply omits it rather than showing a wrong time.
-  LAUNCH_TIME_LABEL: '',
+  // Start time, as displayed everywhere on the site.
+  LAUNCH_TIME_LABEL: '7:00 PM IST',
 
-  // How long the session runs, as displayed. Launch Day is an opening
-  // session plus one short guided activity — not a full-day build.
-  LAUNCH_DURATION_LABEL: '~2 hrs',
+  // How long the session runs, as displayed. Orientation is a single
+  // online session — welcome, how the club runs, the three teams, one
+  // live game, then close. Not a full-day build.
+  LAUNCH_DURATION_LABEL: '~50 min',
 
   // Fully online. The joining link is emailed after registration — it is
   // deliberately NOT published, so only registered pathway students get in.
