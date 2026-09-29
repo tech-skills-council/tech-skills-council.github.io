@@ -1,8 +1,15 @@
 #!/usr/bin/env python3
 """
-Tech & Skills Council — Launch Day poster generator.
+Tech & Skills Council — Orientation poster generator.
 
-Renders assets/img/posters/tsc-launch-day-poster.png at A4 / 300 DPI.
+Renders assets/img/posters/tsc-poster1.png at A4 / 300 DPI.
+
+NOTE: the poster actually live on the site was hand-edited after this script
+was last run, so its exact layout (WHEN/WHERE/WHO/COST boxes, checkbox-style
+bullets) no longer matches what this script draws. This script is kept
+correct on content — no stale date, no ASU/Cintana branding, no chief guest —
+so nobody regenerates old copy by accident, but treat its visual output as a
+fallback, not a guaranteed match for the live artwork.
 
 The QR module matrix is stored alongside this script (qr_launch.json) rather
 than generated, so the poster never depends on a QR library being installed
@@ -105,18 +112,19 @@ def qr_image(px):
 
 
 # ---------------------------------------------------------------- content
-DATE_LINE = "Friday, 18 September 2026"
+DATE_LINE = "Wednesday, 30 September 2026"
+TIME_LINE = "7:00 PM IST"
 URL = "tech-skills-council.github.io/launch.html"
 EMAIL = "techskillscouncil@gmail.com"
 
 FACTS = [
     ("When", DATE_LINE,
-     "9:00 PM IST, for about two hours. Runs online — the joining link is "
+     TIME_LINE + ", for about 50 minutes. Runs online — the joining link is "
      "emailed to you after you register."),
     ("Where", "Online, one room",
-     "Students from REC, Shiv Nadar and Anurag all join the same session, "
-     "so you meet the people on your own pathway."),
-    ("Who", "ASU Pathway students",
+     "Students from Anurag, Chitkara, Rajalakshmi and Shiv Nadar all join "
+     "the same session, so you meet the people on your own pathway."),
+    ("Who", "Pathway students",
      "Every branch, every year. No prior coding experience is assumed or "
      "required."),
     ("Cost", "Free",
@@ -130,9 +138,9 @@ BLOCKS = [
     ("02", "The club, and the year",
      "What the club is, the skill tracks and build sessions planned, how "
      "membership works, and how to put yourself forward as a co-lead."),
-    ("03", "Chief guest, live",
-     "A senior from our own batch, now at Arizona State, on the technical "
-     "skills that actually matter — and your questions."),
+    ("03", "The game",
+     "One fast game, played live in the chat. No coding needed — prizes "
+     "for the winners."),
 ]
 
 
@@ -146,27 +154,26 @@ def build():
     d.rectangle([0, 0, W, head_h], fill=MAROON)
 
     y = 168
-    text(d, (MARGIN, y), "POWERED BY ASU  ·  CINTANA ALLIANCE",
-         f(BOLD, 34), GOLD, tracking=7)
-    right = "REC  ·  SNU  ·  AU"
+    right = "ANURAG  ·  CHITKARA  ·  RAJALAKSHMI  ·  SHIV NADAR"
     fr = f(BOLD, 34)
     text(d, (W - MARGIN - measure(d, right, fr, 7), y), right, fr, WHITE, tracking=7)
 
-    # Title. Two lines, set tight, gold on maroon.
-    ft = f(BOLD, 248)
-    y = 268
-    d.text((MARGIN - 14, y), "LAUNCH", font=ft, fill=GOLD)
-    d.text((MARGIN - 14, y + 222), "DAY", font=ft, fill=GOLD)
+    # Title. Single line, gold on maroon — "ORIENTATION" is too wide for the
+    # old two-line "LAUNCH" / "DAY" treatment at the same size, so this runs
+    # smaller and unbroken instead of wrapping awkwardly.
+    ft = f(BOLD, 176)
+    y = 320
+    d.text((MARGIN - 10, y), "ORIENTATION", font=ft, fill=GOLD)
 
     # Rule + standfirst.
     y = 760
     d.rectangle([MARGIN, y + 26, MARGIN + 140, y + 32], fill=WHITE)
-    d.text((MARGIN + 190, y), "Three universities. One room, online.",
+    d.text((MARGIN + 190, y), "Four universities. One room, online.",
            font=f(BOLD, 54), fill=WHITE)
 
     # Date, stated once, loudly, in the masthead where it cannot be missed.
     y = 852
-    d.text((MARGIN + 190, y), DATE_LINE + "  ·  9:00 PM IST", font=f(REG, 44), fill=(246, 222, 231))
+    d.text((MARGIN + 190, y), DATE_LINE + "  ·  " + TIME_LINE, font=f(REG, 44), fill=(246, 222, 231))
 
     # Gold seam under the masthead.
     d.rectangle([0, head_h, W, head_h + 22], fill=GOLD)
@@ -183,7 +190,7 @@ def build():
     y += 22
     y = para(d, (MARGIN, y),
              "Not a hackathon and not a workshop series — the club's first "
-             "public session, closing with a live Q&A with our chief guest.",
+             "public session, closing with a live game.",
              f(REG, 42), BODY, W - 2 * MARGIN, 56)
 
     # ---------- fact grid (2 x 2) ---------------------------------------
@@ -234,8 +241,8 @@ def build():
     y += bh + 48
 
     # ---------- honesty strip -------------------------------------------
-    note_txt = ("Open to ASU Pathway students for now. You sign in with your "
-                "university email to register.")
+    note_txt = ("Open to pathway students for now. You register with your "
+                "university email.")
     fnote = f(REG, 34)
     strip_h = 96 + para_h(d, note_txt, fnote, W - 2 * MARGIN - 88, 46)
     d.rectangle([MARGIN, y, W - MARGIN, y + strip_h], fill=WHITE,
@@ -284,7 +291,7 @@ def build():
 if __name__ == "__main__":
     here = os.path.dirname(os.path.abspath(__file__))
     out = os.path.join(here, "..", "assets", "img", "posters",
-                       "tsc-launch-day-poster.png")
+                       "tsc-poster1.png")
     im = build()
     im.save(os.path.normpath(out), "PNG", optimize=True)
     print("wrote", os.path.normpath(out), im.size)
