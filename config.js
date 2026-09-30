@@ -26,11 +26,11 @@ window.TSC_CONFIG = {
 
   // Start time, e.g. '9:00 PM IST'. Left empty until confirmed — the site
   // simply omits it rather than showing a wrong time.
-  LAUNCH_TIME_LABEL: '',
+  LAUNCH_TIME_LABEL: '7:00 PM IST',
 
-  // How long the session runs, as displayed. Launch Day is an opening
-  // session plus one short guided activity — not a full-day build.
-  LAUNCH_DURATION_LABEL: '~2 hrs',
+  // How long the session runs, as displayed. Orientation is about fifty
+  // minutes: short talks plus one live game.
+  LAUNCH_DURATION_LABEL: '~50 min',
 
   // Fully online. The joining link is emailed after registration — it is
   // deliberately NOT published, so only registered pathway students get in.
