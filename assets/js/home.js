@@ -55,7 +55,7 @@
 
   function split(el, type) {
     if (!Split) return null;
-    return new Split(el, { type: type, linesClass: 'split-line', mask: type.indexOf('lines') > -1 ? 'lines' : undefined });
+    return new Split(el, { type: type, linesClass: 'split-line', wordsClass: 'word', charsClass: 'char', mask: type.indexOf('lines') > -1 ? 'lines' : undefined });
   }
 
   var fontsReady = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
@@ -70,9 +70,9 @@
     var n = document.getElementById('intro-n'), counter = { v: 0 };
     var tl = g.timeline({ defaults: { ease: 'expo.out' } });
     tl.to(el.querySelectorAll('path'), { strokeDashoffset: 0, duration: 1.1, ease: 'power3.inOut', stagger: 0.12 })
-      .to(el.querySelectorAll('rect'), { scaleX: 1, duration: 0.7, stagger: 0.09 }, 0.55)
+      .fromTo(el.querySelectorAll('rect'), { scaleX: 0, transformOrigin: '0% 50%' }, { scaleX: 1, transformOrigin: '0% 50%', duration: 0.7, stagger: 0.09 }, 0.55)
       .from('.intro-name', { opacity: 0, duration: 0.6 }, 0.3)
-      .to('.intro-name', { duration: 1, scrambleText: { text: 'Tech & Skills Council', chars: '01<>/{}#_', speed: 0.6 }, ease: 'none' }, 0.3)
+      .to('.intro-name', { duration: 1, scrambleText: { text: 'Tech & Skills Council', chars: '01/{}#_=+', speed: 0.6 }, ease: 'none' }, 0.3)
       .to(counter, { v: 100, duration: 1.6, ease: 'power2.inOut', onUpdate: function () { n.textContent = String(Math.round(counter.v)).padStart(2, '0'); } }, 0)
       .to(el, { clipPath: 'inset(0 0 100% 0)', duration: 1.1, ease: 'expo.inOut' }, '+=0.15')
       .add(function () {
@@ -80,10 +80,13 @@
         if (world) world.pulse(0.5, 0.45, 2.4);
       }, '-=0.35')
       .add(function () { heroIn(0); }, '-=0.6');
+    // never let a slow device hold the page behind the intro
+    setTimeout(function () { if (tl.progress() < 1) tl.progress(1); }, 6000);
   }
 
   /* ---------------- build all scroll animation ---------------- */
-  var heroChars = [];
+  var heroChars = [], learnChars = [], buildChars = [], buildText = [];
+  var CODE = '{}/=;01#$|[]*+';
   function build() {
     root.classList.add('ready');
 
@@ -117,7 +120,19 @@
 
     // hero split (animated in heroIn)
     var hero = document.querySelector('[data-split-hero]');
-    if (hero) { var hs = split(hero, 'lines,words,chars'); if (hs) { heroChars = hs.chars; g.set(heroChars, { yPercent: 115, rotate: 7, opacity: 0 }); } }
+    // no line masks here: the italic g and y must never be clipped
+    if (hero) {
+      var hs = split(hero, 'words,chars');
+      if (hs) {
+        heroChars = hs.chars;
+        learnChars = heroChars.filter(function (c) { return !c.closest('em'); });
+        buildChars = heroChars.filter(function (c) { return !!c.closest('em'); });
+        g.set(learnChars, { opacity: 0, yPercent: 45, rotationX: -100, filter: 'blur(14px)', transformOrigin: '50% 100%', transformPerspective: 700 });
+        buildText = buildChars.map(function (c) { return c.textContent; });
+        buildChars.forEach(function (c) { c.style.width = c.offsetWidth + 'px'; c.style.textAlign = 'center'; });
+        g.set(buildChars, { opacity: 0, filter: 'blur(6px)' });
+      }
+    }
     g.set('.hero [data-fade], .hero .eyebrow', { opacity: 0, y: 24 });
 
     // ghost words drift against the scroll
@@ -224,11 +239,36 @@
     if (eb) {
       var t = eb.textContent;
       tl.to(eb, { opacity: 1, y: 0, duration: 0.8 }, 0);
-      if (Scramble) tl.to(eb, { duration: 1.3, scrambleText: { text: t, chars: '01<>/{}#_', speed: 0.5 }, ease: 'none' }, 0);
+      if (Scramble) tl.to(eb, { duration: 1.3, scrambleText: { text: t, chars: '01/{}#_=+', speed: 0.5 }, ease: 'none' }, 0);
     }
-    if (heroChars.length) tl.to(heroChars, { yPercent: 0, rotate: 0, opacity: 1, duration: 1.6, stagger: 0.04 }, 0.05);
+    // 1. "Learn by" flips up out of the water, letter by letter, coming into focus
+    if (learnChars.length) tl.to(learnChars, { opacity: 1, yPercent: 0, rotationX: 0, filter: 'blur(0px)', duration: 1.5, stagger: 0.055 }, 0.05);
+    // 2. "building." arrives as code and compiles into letters, one character at a time
+    var start = 0.55;
+    buildChars.forEach(function (c, i) {
+      c.textContent = CODE.charAt(Math.floor(Math.random() * CODE.length));
+      tl.to(c, { opacity: 1, filter: 'blur(0px)', duration: 0.35, ease: 'power2.out' }, start + i * 0.07);
+      if (Scramble) tl.to(c, { duration: 0.75, ease: 'none', scrambleText: { text: buildText[i], chars: CODE, speed: 1 } }, start + i * 0.07);
+      else tl.add(function () { c.textContent = buildText[i]; }, start + i * 0.07 + 0.5);
+    });
+    var landed = start + buildChars.length * 0.07 + 0.75;
+    // 3. once it compiles, light runs through it and the water answers
+    tl.add(function () {
+      buildChars.forEach(function (c, i) { c.textContent = buildText[i]; c.style.width = ''; c.style.textAlign = ''; });
+      var em = document.querySelector('.hero h1 em');
+      if (world && em) { var r = em.getBoundingClientRect(); world.pulse((r.left + r.width / 2) / window.innerWidth, 1 - (r.top + r.height * 0.7) / window.innerHeight, 2.2); }
+    }, landed);
+    tl.add(shimmer, landed);
     tl.to('.hero [data-fade]', { opacity: 1, y: 0, duration: 1.2, stagger: 0.12 }, 0.6);
-    tl.add(lean, 1.4);
+    tl.add(lean, landed + 0.2);
+  }
+
+  // a band of light that runs through "building." now and then
+  function shimmer() {
+    if (!buildChars.length) return;
+    var sweep = g.timeline({ repeat: -1, repeatDelay: 6.5 });
+    sweep.to(buildChars, { color: '#fff3c4', textShadow: '0 0 26px rgba(255,198,39,.95), 0 0 2px rgba(255,255,255,.8)', duration: 0.28, ease: 'power2.in', stagger: 0.055 })
+         .to(buildChars, { color: '#ffc627', textShadow: '0 0 0 rgba(255,198,39,0)', duration: 0.6, ease: 'power2.out', stagger: 0.055 }, 0.28);
   }
 
   function lean() {
@@ -242,7 +282,7 @@
       rects.forEach(function (r, i) {
         var d = Math.hypot(px - r[0], py - r[1]), k = Math.max(0, 1 - d / 220);
         ys[i](-k * k * 26);
-        heroChars[i].style.color = k > 0.55 ? 'var(--gold)' : '';
+        if (!heroChars[i].closest('em')) heroChars[i].style.color = k > 0.55 ? 'var(--gold)' : '';
       });
     });
     hero.addEventListener('pointerleave', function () { ys.forEach(function (q) { q(0); }); heroChars.forEach(function (c) { c.style.color = ''; }); });

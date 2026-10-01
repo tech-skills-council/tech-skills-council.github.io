@@ -38,13 +38,13 @@ main, .foot, .nav { position: relative; z-index: 2; }
 
 /* ---------------- intro ---------------- */
 .intro { display: none; }
-.intro-on .intro { display: grid; position: fixed; inset: 0; z-index: 80; background: var(--bg); place-content: center; justify-items: center; gap: 18px; }
+.intro-on .intro { display: flex; flex-direction: column; align-items: center; justify-content: center; position: fixed; inset: 0; z-index: 80; background: var(--bg); gap: 20px; }
 .intro-mark { width: 72px; height: 72px; }
 .intro-mark path { stroke-dasharray: 80; stroke-dashoffset: 80; }
-.intro-mark rect { transform-box: fill-box; transform-origin: left; transform: scaleX(0); }
-.intro-name { margin: 0; font: 500 12px var(--mono); letter-spacing: .3em; text-transform: uppercase; color: var(--ink-2); }
+.intro-mark rect { opacity: 1; }
+.intro-name { margin: 0; width: 32ch; padding-left: .3em; text-align: center; white-space: nowrap; font: 500 12px var(--mono); letter-spacing: .3em; text-transform: uppercase; color: var(--ink-2); }
 .intro-count { position: absolute; right: var(--pad); bottom: 28px; margin: 0; font: 500 clamp(54px, 9vw, 120px)/1 var(--display); color: var(--ink); font-variant-numeric: tabular-nums; }
-.intro-on body { overflow: hidden; }
+.intro-on, .intro-on body { overflow: hidden; }
 
 /* ---------------- nav + hud ---------------- */
 .nav { position: fixed; top: 0; left: 0; right: 0; z-index: 30; display: flex; align-items: center; gap: 24px; padding: 18px var(--pad); transition: transform .6s var(--ease), background .4s; }
@@ -79,7 +79,9 @@ main, .foot, .nav { position: relative; z-index: 2; }
 .statement { font-size: clamp(38px, 5.6vw, 86px); line-height: 1.06; max-width: 15ch; }
 em { font-style: italic; color: var(--gold); }
 .display em, .display-2 em { font-weight: 500; }
-.split-line { overflow: hidden; padding-bottom: .1em; margin-bottom: -.1em; }
+/* SplitText line masks clip with overflow; give italics and descenders (y, g, p) room */
+.split-line-mask { padding: 0 .16em .26em 0; margin: 0 -.16em -.26em 0; }
+.hero h1 .char { will-change: transform, filter; }
 
 /* big outlined vertical words that drift behind each chapter */
 .ghost { position: absolute; right: calc(var(--pad) * .6); top: 50%; translate: 0 -50%; writing-mode: vertical-rl; font: 600 clamp(110px, 17vw, 270px)/.82 var(--display); letter-spacing: -.02em; color: transparent; -webkit-text-stroke: 1px rgba(255, 198, 39, .22); pointer-events: none; user-select: none; z-index: 0; }
