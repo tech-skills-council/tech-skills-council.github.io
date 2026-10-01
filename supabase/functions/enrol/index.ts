@@ -13,6 +13,8 @@
 //   5. Strict re-validation                 (never trust the browser)
 //   6. Insert with the service-role key     (RLS denies everyone else)
 //   7. Email the full submission to the council inbox
+//   8. Email the person a confirmation ("thanks for registering")
+//      (only for a NEW row; a duplicate gets no second email)
 //
 // Deploy:
 //   supabase functions deploy enrol --no-verify-jwt
@@ -20,7 +22,12 @@
 // Secrets (Project Settings -> Edge Functions -> Secrets):
 //   SERVICE_ROLE_KEY   required  — Supabase service-role key
 //   TURNSTILE_SECRET   optional  — enables captcha verification
-//   RESEND_API_KEY     optional  — enables the notification email
+//   GMAIL_APP_PASSWORD optional  — 16-character Google app password for the
+//                                  council Gmail. Enables BOTH emails
+//                                  (confirmation to the person, copy to
+//                                  the council). Sent over SMTPS port 465.
+//   GMAIL_USER         optional  — sending account, defaults to the council Gmail
+//   RESEND_API_KEY     optional  — legacy fallback for the council copy only
 //   NOTIFY_EMAIL       optional  — defaults to the council Gmail
 //   IP_SALT            optional  — salt for hashing IPs
 //   REQUIRE_LOGIN      optional  — "true" to require a verified Google
@@ -40,25 +47,25 @@ const SUPABASE_URL = Deno.env.get("SUPABASE_URL") ?? "";
 const SERVICE_ROLE_KEY = Deno.env.get("SERVICE_ROLE_KEY") ?? "";
 const TURNSTILE_SECRET = Deno.env.get("TURNSTILE_SECRET") ?? "";
 const RESEND_API_KEY = Deno.env.get("RESEND_API_KEY") ?? "";
+const GMAIL_USER = (Deno.env.get("GMAIL_USER") ?? "techskillscouncil@gmail.com").trim();
+/* Google shows app passwords as four groups of four; spaces are not part of it. */
+const GMAIL_APP_PASSWORD = (Deno.env.get("GMAIL_APP_PASSWORD") ?? "").replace(/\s+/g, "");
+const SITE_URL = "https://tech-skills-council.github.io";
 const NOTIFY_EMAIL = Deno.env.get("NOTIFY_EMAIL") ?? "techskillscouncil@gmail.com";
 const IP_SALT = Deno.env.get("IP_SALT") ?? "tsc-default-salt-change-me";
+if (IP_SALT === "tsc-default-salt-change-me") console.warn("IP_SALT secret is not set; using the default salt");
 const REQUIRE_LOGIN = (Deno.env.get("REQUIRE_LOGIN") ?? "").toLowerCase() === "true";
 const ANON_KEY = Deno.env.get("ANON_KEY") ?? "";
 const ALLOWED_EMAIL_DOMAINS = (Deno.env.get("ALLOWED_EMAIL_DOMAINS") ?? "")
   .split(",").map((d) => d.trim().toLowerCase().replace(/^@/, "")).filter(Boolean);
 
-const ALLOWED_ORIGINS = [
-  "https://tech-skills-council.github.io",
-  "http://localhost:8000",
-  "http://127.0.0.1:8000",
-];
+/* Production only. Local testing goes through Turnstile's test keys and a
+   separately deployed function, never this one, so a page served from
+   someone's own machine has no business posting here. */
+const ALLOWED_ORIGINS = ["https://tech-skills-council.github.io"];
 
 /* Hostnames a Turnstile token may legitimately have been issued for. */
-const ALLOWED_HOSTNAMES = [
-  "tech-skills-council.github.io",
-  "localhost",
-  "127.0.0.1",
-];
+const ALLOWED_HOSTNAMES = ["tech-skills-council.github.io"];
 
 /* Whether council applications are open. The site hides the form when this is
    off, but that is cosmetic: the markup is still in the page and anyone can
@@ -110,7 +117,16 @@ function json(body: unknown, status: number, headers: Record<string, string>) {
   return new Response(JSON.stringify(body), { status, headers });
 }
 
-const str = (v: unknown, max: number) => String(v ?? "").trim().slice(0, max);
+/* Control characters never belong in a submission. Removing them stops junk
+   (NULs, escape codes) reaching the table, and, because subjects and headers
+   are built from these values, stops a CR/LF in a name from injecting extra
+   mail headers. Long answers keep their line breaks; every other field is a
+   single line. */
+const CTRL_ALL = /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F\u2028\u2029]/g;
+const str = (v: unknown, max: number) =>
+  String(v ?? "").replace(CTRL_ALL, "").replace(/[\r\n\t]+/g, " ").trim().slice(0, max);
+const text = (v: unknown, max: number) =>
+  String(v ?? "").replace(CTRL_ALL, "").replace(/\r\n?/g, "\n").trim().slice(0, max);
 const oneOf = (v: string, list: string[]) => (list.includes(v) ? v : "");
 const nullIfEmpty = (v: string) => (v.length ? v : null);
 
@@ -236,6 +252,12 @@ async function verifiedEmail(req: Request): Promise<
 
 /* ---------------- validation ---------------- */
 
+/* Plain mailbox characters only. Anything stranger (quotes, commas, angle
+   brackets) has no place in a university address and could confuse the
+   mail headers the confirmation email is addressed with. */
+const EMAIL_RE = /^[a-z0-9._%+-]{1,64}@[a-z0-9.-]+\.[a-z]{2,}$/;
+const PHONE_RE = /^[0-9+()\-. ]{7,24}$/;
+
 type Result =
   | { ok: true; row: Record<string, unknown> }
   | { ok: false; error: string };
@@ -252,15 +274,17 @@ function validateLaunch(b: Record<string, unknown>): Result {
     bringing_laptop: Boolean(b.bringing_laptop),
     dietary: nullIfEmpty(str(b.dietary, 120)),
     hear_about: nullIfEmpty(str(b.hear_about, 40)),
-    interests: nullIfEmpty(str(b.interests, 500)),
+    interests: nullIfEmpty(text(b.interests, 500)),
     on_asu_pathway: oneOf(str(b.on_asu_pathway, 4), YES_NO),
     status: "registered",
   };
   if (row.full_name.length < 2) return { ok: false, error: "full_name" };
-  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(row.email) || !isUniversityEmail(row.email)) {
+  if (!EMAIL_RE.test(row.email) || !isUniversityEmail(row.email)) {
     return { ok: false, error: "email" };
   }
-  if (row.phone.replace(/\D/g, "").length < 7) return { ok: false, error: "phone" };
+  if (!PHONE_RE.test(row.phone) || row.phone.replace(/\D/g, "").length < 7) {
+    return { ok: false, error: "phone" };
+  }
   if (!row.university) return { ok: false, error: "university" };
   if (!row.year_of_study) return { ok: false, error: "year_of_study" };
   if (row.branch.length < 2) return { ok: false, error: "branch" };
@@ -287,10 +311,10 @@ function validateCouncil(b: Record<string, unknown>): Result {
     ),
     hours_per_week: oneOf(str(b.hours_per_week, 20), HOURS),
 
-    why_join: str(b.why_join, 1200),
-    relevant_experience: str(b.relevant_experience, 1200),
-    what_you_would_build: nullIfEmpty(str(b.what_you_would_build, 1200)),
-    leadership_history: nullIfEmpty(str(b.leadership_history, 800)),
+    why_join: text(b.why_join, 1200),
+    relevant_experience: text(b.relevant_experience, 1200),
+    what_you_would_build: nullIfEmpty(text(b.what_you_would_build, 1200)),
+    leadership_history: nullIfEmpty(text(b.leadership_history, 800)),
 
     portfolio_url: nullIfEmpty(str(b.portfolio_url, 200)),
     linkedin_url: nullIfEmpty(str(b.linkedin_url, 200)),
@@ -301,7 +325,7 @@ function validateCouncil(b: Record<string, unknown>): Result {
   };
 
   if (row.full_name.length < 2) return { ok: false, error: "full_name" };
-  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(row.email) || !isUniversityEmail(row.email)) {
+  if (!EMAIL_RE.test(row.email) || !isUniversityEmail(row.email)) {
     return { ok: false, error: "email" };
   }
   if (!row.university) return { ok: false, error: "university" };
@@ -314,7 +338,7 @@ function validateCouncil(b: Record<string, unknown>): Result {
   if (row.relevant_experience.length < 60) return { ok: false, error: "relevant_experience" };
   if (!row.on_asu_pathway) return { ok: false, error: "on_asu_pathway" };
   for (const u of [row.portfolio_url, row.linkedin_url]) {
-    if (u && !/^https?:\/\/.+\..+/.test(u)) return { ok: false, error: "url" };
+    if (u && !/^https?:\/\/[^\s<>"']+\.[^\s<>"']+$/i.test(u)) return { ok: false, error: "url" };
   }
   if (!Boolean(b.consent)) return { ok: false, error: "consent" };
   return { ok: true, row };
@@ -324,7 +348,8 @@ function validateCouncil(b: Record<string, unknown>): Result {
 
 function esc(v: unknown) {
   return String(v ?? "—")
-    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
 }
 
 function emailHtml(form: string, row: Record<string, unknown>) {
@@ -409,28 +434,160 @@ function background(p: Promise<unknown>) {
   return p;
 }
 
+/* ---------------- sending mail ---------------- */
+
+/* One Gmail SMTP connection per isolate, created on first use. Port 465
+   (implicit TLS) because Supabase blocks outbound 25 and 587. The import is
+   dynamic so a cold start that never sends mail never loads nodemailer, and a
+   missing package can never take the form itself down. */
+let transport: { sendMail: (m: Record<string, unknown>) => Promise<unknown> } | null = null;
+async function gmail() {
+  if (!GMAIL_APP_PASSWORD) return null;
+  if (transport) return transport;
+  const mod = await import("npm:nodemailer@6.9.16");
+  const nodemailer = (mod as { default?: unknown }).default ?? mod;
+  transport = (nodemailer as { createTransport: (o: unknown) => typeof transport }).createTransport({
+    host: "smtp.gmail.com",
+    port: 465,
+    secure: true,
+    auth: { user: GMAIL_USER, pass: GMAIL_APP_PASSWORD },
+    connectionTimeout: 10000,
+    greetingTimeout: 10000,
+    socketTimeout: 15000,
+  });
+  return transport;
+}
+
+async function sendMail(m: {
+  to: string; subject: string; html: string; text: string; replyTo?: string;
+}): Promise<boolean> {
+  try {
+    const t = await gmail();
+    if (!t) return false;
+    await t.sendMail({
+      from: { name: "Tech & Skills Council", address: GMAIL_USER },
+      to: m.to,
+      replyTo: m.replyTo,
+      subject: m.subject,
+      html: m.html,
+      text: m.text,
+    });
+    return true;
+  } catch (e) {
+    // never fail a submission because email is down; log without the address
+    console.error("mail failed:", String((e as Error)?.message ?? e).slice(0, 200));
+    return false;
+  }
+}
+
+/* Copy of every new submission to the council inbox. */
 async function notify(form: string, row: Record<string, unknown>) {
-  if (!RESEND_API_KEY) return;
+  const subject = form === "council"
+    ? `Council application: ${row.full_name} (${row.university})`
+    : `New member: ${row.full_name} (${row.university})`;
+  const html = emailHtml(form, row);
+  const sent = await sendMail({
+    to: NOTIFY_EMAIL,
+    replyTo: String(row.email ?? ""),
+    subject,
+    html,
+    text: `${subject}\n\nFull record in the Supabase dashboard.`,
+  });
+  if (sent || !RESEND_API_KEY) return;
   try {
     await fetch("https://api.resend.com/emails", {
       method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${RESEND_API_KEY}`,
-      },
+      headers: { "Content-Type": "application/json", Authorization: `Bearer ${RESEND_API_KEY}` },
       body: JSON.stringify({
         from: "TSC Website <onboarding@resend.dev>",
         to: [NOTIFY_EMAIL],
         reply_to: String(row.email ?? ""),
-        subject: form === "council"
-          ? `Council application — ${row.full_name} (${row.university})`
-          : `Launch Day registration — ${row.full_name} (${row.university})`,
-        html: emailHtml(form, row),
+        subject,
+        html,
       }),
     });
-  } catch (_e) {
-    // never fail a submission because email is down
-  }
+  } catch (_e) { /* best effort */ }
+}
+
+/* ---------------- confirmation to the person ---------------- */
+
+function firstName(full: unknown) {
+  const f = String(full ?? "").trim().split(/\s+/)[0] ?? "";
+  return f.length >= 2 ? f : "there";
+}
+
+function confirmation(form: string, row: Record<string, unknown>) {
+  const name = firstName(row.full_name);
+  const isCouncil = form === "council";
+  const subject = isCouncil
+    ? "We've received your council application"
+    : "You're registered with the Tech & Skills Council";
+
+  const intro = isCouncil
+    ? "Thank you for applying to the Tech & Skills Council. Your application has reached the board, and every written answer is read in full before the next round."
+    : "Thank you for registering with the Tech & Skills Council. Your place is confirmed, and you'll be added to the members group, where every workshop, build night and skill track is announced first.";
+
+  const steps: Array<[string, string]> = isCouncil
+    ? [
+      ["What happens next", "The board reviews applications by hand. If you're shortlisted, we'll write to you from this address with the next step."],
+      ["No need to resubmit", "One application per email address is all we need. Sending another won't change your place."],
+      ["Questions", "Reply to this email and it comes straight to the council."],
+    ]
+    : [
+      ["What happens next", "Watch this inbox and the members group. Session details and joining links are sent from this address."],
+      ["What it costs", "Nothing. Membership, tracks and build nights are free, and no experience is needed."],
+      ["Questions", "Reply to this email and it comes straight to the council."],
+    ];
+
+  const html = `<!doctype html><html><body style="margin:0;background:#f4f1f2;font-family:Arial,Helvetica,sans-serif;color:#111">
+  <div style="max-width:600px;margin:0 auto;background:#ffffff">
+    <div style="background:#8C1D40;padding:26px 30px">
+      <div style="color:#FFC627;font-size:11px;letter-spacing:2.5px;text-transform:uppercase">Tech &amp; Skills Council</div>
+      <div style="color:#ffffff;font-size:24px;font-weight:bold;margin-top:6px">${isCouncil ? "Application received" : "You're in."}</div>
+    </div>
+    <div style="padding:28px 30px 8px">
+      <p style="margin:0 0 14px;font-size:15px;line-height:1.6">Hi ${esc(name)},</p>
+      <p style="margin:0 0 22px;font-size:15px;line-height:1.6">${intro}</p>
+      ${steps.map(([h, t]) =>
+        `<h3 style="font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:#8C1D40;margin:0 0 5px">${esc(h)}</h3>` +
+        `<p style="margin:0 0 18px;font-size:14px;line-height:1.6">${esc(t)}</p>`
+      ).join("")}
+      <p style="margin:6px 0 24px">
+        <a href="${SITE_URL}/" style="display:inline-block;background:#FFC627;color:#111;text-decoration:none;font-weight:bold;font-size:14px;padding:11px 20px;border-radius:999px">Visit the website</a>
+      </p>
+      <p style="margin:0 0 4px;font-size:14px;line-height:1.6">See you there,</p>
+      <p style="margin:0 0 26px;font-size:14px;line-height:1.6"><b>Tech &amp; Skills Council</b><br>
+        <span style="color:#747474">Anurag · Chitkara · Rajalakshmi · Shiv Nadar</span></p>
+    </div>
+    <div style="padding:16px 30px 24px;border-top:1px solid #e5dde0;font-size:12px;line-height:1.6;color:#747474">
+      You're receiving this because ${esc(row.email)} was entered on ${SITE_URL.replace("https://", "")}.
+      If that wasn't you, reply to this email and we'll remove your details.
+    </div>
+  </div></body></html>`;
+
+  const text = [
+    `Hi ${name},`,
+    "",
+    intro,
+    "",
+    ...steps.flatMap(([h, t]) => [h.toUpperCase(), t, ""]),
+    `Website: ${SITE_URL}/`,
+    "",
+    "See you there,",
+    "Tech & Skills Council",
+    "Anurag · Chitkara · Rajalakshmi · Shiv Nadar",
+    "",
+    `You're receiving this because ${row.email} was entered on our website. If that wasn't you, reply and we'll remove your details.`,
+  ].join("\n");
+
+  return { subject, html, text };
+}
+
+async function confirm(form: string, row: Record<string, unknown>) {
+  const to = String(row.email ?? "");
+  if (!EMAIL_RE.test(to)) return;
+  const m = confirmation(form, row);
+  await sendMail({ to, replyTo: NOTIFY_EMAIL, ...m });
 }
 
 /* ---------------- handler ---------------- */
@@ -441,6 +598,11 @@ Deno.serve(async (req: Request) => {
 
   if (req.method === "OPTIONS") return new Response(null, { headers });
   if (req.method !== "POST") return json({ error: "method_not_allowed" }, 405, headers);
+  /* CORS only stops a browser READING the reply; the request itself would
+     still be processed. Refuse outright anything not sent from our own site. */
+  if (!origin || !ALLOWED_ORIGINS.includes(origin)) {
+    return json({ error: "forbidden_origin" }, 403, headers);
+  }
   if (!SERVICE_ROLE_KEY) return json({ error: "not_configured" }, 500, headers);
 
   const raw = await req.text();
@@ -476,11 +638,18 @@ Deno.serve(async (req: Request) => {
     const ip = clientIp(req);
     if (ip && ip !== "unknown") fd.append("remoteip", ip);
 
-    const verify = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
-      method: "POST",
-      body: fd,
-    });
-    const outcome = await verify.json().catch(() => ({ success: false }));
+    let outcome: { success?: boolean; hostname?: string } = { success: false };
+    try {
+      const verify = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
+        method: "POST",
+        body: fd,
+        signal: AbortSignal.timeout(8000),
+      });
+      outcome = await verify.json().catch(() => ({ success: false }));
+    } catch (e) {
+      console.error("turnstile unreachable:", String(e).slice(0, 200));
+      return json({ error: "verification_unavailable" }, 503, headers);
+    }
     if (!outcome.success) return json({ error: "verification_failed" }, 403, headers);
 
     /* A token proves a human solved a challenge — not that they solved it here.
@@ -530,7 +699,9 @@ Deno.serve(async (req: Request) => {
     return json({ error: "store_failed" }, 502, headers);
   }
 
-  background(notify(form, result.row));
+  /* Both emails run after the response, so a slow mail server never makes the
+     form feel slow, and a mail failure can never undo a stored row. */
+  background(Promise.allSettled([notify(form, result.row), confirm(form, result.row)]));
 
   if (Math.random() < 0.02) background(rpc("prune_submit_events", {}));
 

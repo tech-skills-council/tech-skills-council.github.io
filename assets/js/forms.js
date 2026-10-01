@@ -356,6 +356,10 @@
           say('bad', 'Please check ' + listOf([r.body.field]) + '. That value was not accepted.');
           return;
         }
+        if (r.status === 503) {
+          say('bad', 'The verification service did not answer. Wait a moment and submit again.');
+          return;
+        }
         if (r.status === 413) {
           say('bad', 'That submission is longer than the form allows. Shorten the written answers and try again.');
           return;
