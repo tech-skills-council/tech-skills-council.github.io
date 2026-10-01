@@ -1,630 +1,194 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; connect-src 'self' https://*.supabase.co https://challenges.cloudflare.com; form-action 'self'">
-<title>Tech &amp; Skills Council</title>
-<meta name="description" content="A cross-university technical council for students at Anurag University, Chitkara University, Rajalakshmi Engineering College and Shiv Nadar University. Skill tracks, a certification pipeline, weekly build nights and reviewed project work.">
-<meta name="theme-color" content="#8C1D40">
-<meta property="og:title" content="Tech &amp; Skills Council">
-<meta property="og:description" content="A cross-university technical council for students on an active university pathway programme.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; connect-src 'self' https://*.supabase.co https://challenges.cloudflare.com; form-action 'self'">
+<title>Tech &amp; Skills Council — Learn by building</title>
+<meta name="description" content="A cross-university tech club for students at Anurag University, Chitkara University, Rajalakshmi Engineering College and Shiv Nadar University. Workshops, build nights, skill tracks and hackathons. Every branch, every year, free.">
+<meta name="theme-color" content="#07050a">
+<meta property="og:title" content="Tech &amp; Skills Council — Learn by building">
+<meta property="og:description" content="Four universities. One club. Workshops, build nights, skill tracks and hackathons.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://tech-skills-council.github.io/assets/img/posters/tsc-poster1.png">
-<meta property="og:url" content="https://tech-skills-council.github.io/index.html">
+<meta property="og:url" content="https://tech-skills-council.github.io/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="assets/css/main.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="assets/css/home.css">
+<script>
+  // Mark JS early so pre-animation states apply before first paint (and only when JS runs).
+  (function (d) {
+    d.classList.remove('no-js'); d.classList.add('js');
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('anim');
+  })(document.documentElement);
+</script>
 </head>
 <body>
 
-</div>
+<a class="skip" href="#main">Skip to content</a>
+<canvas id="world" aria-hidden="true"></canvas>
+<div class="veil" aria-hidden="true"></div>
+<div class="cursor" aria-hidden="true"></div>
 
-<!-- nav -->
-<nav class="nav">
-  <div class="wrap">
-    <a class="nav-logo" href="index.html" aria-label="Tech and Skills Council — home">
-      <svg viewBox="0 0 64 64" aria-hidden="true">
-        <path d="M18 8 H8 V56 H18" fill="none" stroke="#FFC627" stroke-width="5" stroke-linecap="square"/>
-        <path d="M46 8 H56 V56 H46" fill="none" stroke="#FFC627" stroke-width="5" stroke-linecap="square"/>
-        <rect x="22" y="41" width="22" height="7" fill="#FFFFFF"/>
-        <rect x="22" y="30" width="16" height="7" fill="#FFFFFF"/>
-        <rect x="22" y="19" width="10" height="7" fill="#FFFFFF"/>
-      </svg>
-      <span>Tech &amp; Skills Council</span>
-    </a>
-    <div class="nav-links">
-      <a href="#programme">Programme</a>
-      <a href="#launch">Orientation</a>
-      <a href="#council">Council</a>
-      <a href="#posters">Posters</a>
-      <a href="#faq">FAQ</a>
-      <a class="btn" href="launch.html">Register</a>
-    </div>
-  </div>
-</nav>
-
-<!-- hero -->
-<header class="hero">
-  <div class="wrap">
-    <p class="hero-kicker">A cross-university technical council</p>
-
-    <h1 class="hero-title">Tech &amp; Skills<span class="gold">Council</span></h1>
-
-    <p class="hero-motto"><span>Learn by Building</span></p>
-
-    <p class="hero-date">Orientation &mdash; Wednesday, 30 September &middot; online</p>
-
-    <p class="hero-lede">A cohort on the same route, real technical practice, and work that stands on its own.</p>
-
-    <div class="hero-cta">
-      <a class="btn big" href="launch.html">Register — 30 September</a>
-      <a class="btn big ghost" href="council.html">Apply to the council</a>
-    </div>
-
-    <dl class="hero-meta">
-      <div><dt>Universities</dt><dd>Anurag University &middot; Chitkara University &middot; Rajalakshmi Engineering College &middot; Shiv Nadar University</dd></div>
-      <div><dt>Status</dt><dd>Founding cohort forming, 2026</dd></div>
-      <div><dt>Eligibility</dt><dd>Every branch, no experience assumed</dd></div>
-      <div><dt>Cost</dt><dd>Free to students on the pathway</dd></div>
-    </dl>
-  </div>
+<header class="nav" id="nav">
+  <a class="brand" href="./" aria-label="Tech and Skills Council — home">
+    <svg viewBox="0 0 64 64" aria-hidden="true">
+      <path d="M18 8 H8 V56 H18" fill="none" stroke="#FFC627" stroke-width="5" stroke-linecap="square"/>
+      <path d="M46 8 H56 V56 H46" fill="none" stroke="#FFC627" stroke-width="5" stroke-linecap="square"/>
+      <rect x="22" y="41" width="22" height="7" fill="#F4EEF0"/>
+      <rect x="22" y="30" width="16" height="7" fill="#F4EEF0"/>
+      <rect x="22" y="19" width="10" height="7" fill="#F4EEF0"/>
+    </svg>
+    <span>Tech &amp; Skills Council</span>
+  </a>
+  <nav class="links" aria-label="Sections">
+    <a href="#run">What we run</a>
+    <a href="#campuses">Universities</a>
+    <a href="#council">Council</a>
+    <a href="#faq">FAQ</a>
+  </nav>
+  <a class="btn btn-sm magnetic" href="launch.html">Join<span aria-hidden="true">↗</span></a>
 </header>
 
-<div class="ticker" aria-hidden="true">
-  <div class="ticker-track">
-    <span>Coding Foundations</span><span>·</span><span>Skill Tracks</span><span>·</span>
-    <span>Certification Pipeline</span><span>·</span><span>Weekly Build Nights</span><span>·</span>
-    <span>Portfolio Reviews</span><span>·</span><span>Build Summit</span><span>·</span>
-  </div>
-</div>
+<main id="main">
 
-<main>
-
-<!-- problem -->
-<section id="why">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="eyebrow">01 — The gap</span>
-      <h2>Access without a cohort is just a login</h2>
-      <p>The pathway gives you access. It does not give you the people or the practice.</p>
+  <!-- 00 · hero -->
+  <section class="hero" aria-labelledby="hero-title">
+    <p class="eyebrow" data-scramble>A cross-university tech club · Est. 2026</p>
+    <h1 id="hero-title" class="display" data-split-hero>Learn by<br><em>building.</em></h1>
+    <p class="lede" data-fade>Four universities. One club. Workshops, build nights, skill tracks and hackathons — for every branch, every year. No experience assumed.</p>
+    <div class="actions" data-fade>
+      <a class="btn magnetic" href="launch.html">Join the club<span aria-hidden="true">↗</span></a>
+      <a class="btn btn-ghost" href="#why">Walk in<span aria-hidden="true">↓</span></a>
     </div>
+    <div class="scroll-hint" aria-hidden="true"><span></span>Scroll</div>
+  </section>
 
-    <div class="grid-3">
-      <div class="cell reveal">
-        <span class="num">Problem 01</span>
-        <h3>No peer cohort</h3>
-        <p>Nobody on your route at the other three universities. Now there is.</p>
-      </div>
-      <div class="cell reveal">
-        <span class="num">Problem 02</span>
-        <h3>No applied practice</h3>
-        <p>Git, cloud, AI tooling, shipped projects. Assumed everywhere, taught nowhere.</p>
-      </div>
-      <div class="cell reveal">
-        <span class="num">The result</span>
-        <h3>You arrive unprepared, alone</h3>
-        <p>Alone, at 1 AM, with forty tabs open. That is the default.</p>
-      </div>
+  <!-- 01 · why -->
+  <section class="chapter" id="why" aria-labelledby="why-title">
+    <p class="eyebrow" data-scramble>01 — Why we exist</p>
+    <h2 id="why-title" class="statement" data-scrub-words>You don't suddenly become bad at tech. You just slowly stop doing it.</h2>
+    <p class="aside" data-fade>A week skipped becomes a semester. Then someone asks what you've built. This club exists so your answer is never <em>nothing</em>.</p>
+  </section>
+
+  <!-- marquee -->
+  <div class="marquee" aria-hidden="true">
+    <div class="track">
+      <span>Workshops</span><i>✦</i><span>Build nights</span><i>✦</i><span>Skill tracks</span><i>✦</i><span>Hackathons</span><i>✦</i>
+      <span>Workshops</span><i>✦</i><span>Build nights</span><i>✦</i><span>Skill tracks</span><i>✦</i><span>Hackathons</span><i>✦</i>
     </div>
   </div>
-</section>
 
-<!-- programme -->
-<section id="programme">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="eyebrow">02 — What we run</span>
-      <h2>Six standing pillars</h2>
-      <p>Run primarily online so members across four universities and every timetable can take part on equal footing.</p>
+  <!-- 02 · what we run -->
+  <section class="chapter" id="run" aria-labelledby="run-title">
+    <p class="eyebrow" data-scramble>02 — What we run</p>
+    <h2 id="run-title" class="display-2" data-split-lines>Four things.<br><em>All hands-on.</em></h2>
+    <ol class="pillars">
+      <li data-row><span class="n">01</span><h3>Workshops</h3><p>Laptop open. You build something, break it, fix it — taught by students a year ahead of you.</p></li>
+      <li data-row><span class="n">02</span><h3>Build nights</h3><p>A few hours, a small team of people you've just met, and something that runs by the end.</p></li>
+      <li data-row><span class="n">03</span><h3>Skill tracks</h3><p>One path with checkpoints instead of forty open tabs. Go quiet for a week and we check in.</p></li>
+      <li data-row><span class="n">04</span><h3>Hackathons</h3><p>Build against a clock, next to people better than you. The fastest way to get good.</p></li>
+    </ol>
+    <a class="more" href="programme.html" data-fade>Membership tiers, the three-year plan and everything else → <span>Full programme</span></a>
+  </section>
+
+  <!-- 03 · universities -->
+  <section class="chapter" id="campuses" aria-labelledby="campus-title">
+    <p class="eyebrow" data-scramble>03 — Four universities, one room</p>
+    <h2 id="campus-title" class="sr-only">Partner universities</h2>
+    <ul class="campuses">
+      <li data-campus>Rajalakshmi Engineering College</li>
+      <li data-campus>Shiv Nadar University</li>
+      <li data-campus>Anurag University</li>
+      <li data-campus>Chitkara University</li>
+    </ul>
+    <dl class="facts" data-fade>
+      <div><dt>Who</dt><dd>Every branch, every year</dd></div>
+      <div><dt>Experience</dt><dd>None needed</dd></div>
+      <div><dt>Where</dt><dd>Online, across campuses</dd></div>
+      <div><dt>Cost</dt><dd>Free. Always.</dd></div>
+    </dl>
+  </section>
+
+  <!-- 04 · council -->
+  <section class="chapter" id="council" aria-labelledby="council-title">
+    <p class="eyebrow" data-scramble>04 — Who runs it</p>
+    <h2 id="council-title" class="display-2" data-split-lines>Run by students.<br><em>Applied for, not handed out.</em></h2>
+    <div class="teams">
+      <article data-row><h3>Tech</h3><p>Build and run the club's projects, site and skill sessions.</p></article>
+      <article data-row><h3>Marketing</h3><p>Brand, outreach and recruitment across all four campuses.</p></article>
+      <article data-row><h3>Operations</h3><p>Events, logistics and keeping everything on schedule.</p></article>
     </div>
-
-    <div class="grid-3">
-      <div class="cell reveal">
-        <h3>Coding Foundations</h3>
-        <p>Start from zero. Basics, Git, tooling, and your first live website.</p>
-      </div>
-      <div class="cell reveal">
-        <h3>Skill Tracks</h3>
-        <p>AI/ML, cloud, full-stack, data. Multi-week cohorts, mixed across campuses.</p>
-      </div>
-      <div class="cell reveal">
-        <h3>Certification &amp; pathway pipeline</h3>
-        <p>Guided cohorts working through pathway-accessible courses and certifications together, plus liaison office hours on transition and course catalogues.</p>
-      </div>
-      <div class="cell reveal">
-        <h3>Build Nights</h3>
-        <p>Weekly, drop-in, online. Bring what you are stuck on.</p>
-      </div>
-      <div class="cell reveal">
-        <h3>Industry &amp; alumni</h3>
-        <p>Seniors who have been through it, practitioner talks, and a build challenge across all four campuses.</p>
-      </div>
-      <div class="cell reveal">
-        <h3>Transition &amp; portfolio</h3>
-        <p>Portfolio reviews and interview practice before you need them.</p>
-      </div>
+    <div class="council-cta" data-fade>
+      <p id="council-status"><span class="dot"></span>Applications open soon — watch the group.</p>
+      <a class="btn btn-ghost magnetic" id="council-btn" href="council.html">About the council<span aria-hidden="true">→</span></a>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- launch day -->
-<section id="launch">
-  <div class="wrap">
-    <div class="split">
-      <div>
-        <div class="sec-head reveal">
-          <span class="eyebrow">03 — First event</span>
-          <h2>Orientation</h2>
-          <p>One hour, online, all four universities in the same room. What the club is, what runs this year, and a game with prizes.</p>
-        </div>
+  <!-- 05 · timeline -->
+  <section class="chapter" id="next" aria-labelledby="next-title">
+    <p class="eyebrow" data-scramble>05 — What's next</p>
+    <h2 id="next-title" class="display-2" data-split-lines>Day one is done.<br><em>Here's what follows.</em></h2>
+    <ol class="timeline">
+      <li data-row class="done"><span class="when">30 Sep</span><span class="what">Orientation — four universities in one call</span><span class="tag">Done</span></li>
+      <li data-row class="now"><span class="when">Next</span><span class="what">Council applications open — Tech, Marketing, Operations</span><span class="tag">Soon</span></li>
+      <li data-row><span class="when">Then</span><span class="what">First workshop and first build night</span><span class="tag">In the group</span></li>
+      <li data-row><span class="when">After</span><span class="what">Skill tracks and hackathons</span><span class="tag">Planned</span></li>
+    </ol>
+    <p class="fine" data-fade>Dates are announced in the group as they're confirmed. We don't publish dates we can't keep.</p>
+  </section>
 
-        <div class="auth-gate reveal" style="margin-bottom:26px">
-          <span class="auth-eyebrow ok">Date confirmed</span>
-          <h3 id="orientation-when">Orientation: Wednesday, 30 September</h3>
-          <p>Online. The joining link is emailed to everyone registered. Two minutes to register.</p>
-        </div>
-
-        <div class="beats reveal">
-          <div class="beat">
-            <div class="t">Block 01</div>
-            <div class="c">
-              <h4>Icebreakers</h4>
-              <p>Short interactive rounds to get the room talking.</p>
-            </div>
-          </div>
-          <div class="beat">
-            <div class="t">Block 02</div>
-            <div class="c">
-              <h4>The club, and the year ahead</h4>
-              <p>What we run this year, how membership works, and how to put yourself forward.</p>
-            </div>
-          </div>
-          <div class="beat">
-            <div class="t">Block 03</div>
-            <div class="c">
-              <h4>The game</h4>
-              <p>One fast game, played in the chat. Prizes for the winners. No coding needed.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div>
-        <div class="stat-row reveal">
-          <div class="stat stat-wide"><div class="k k-date" id="launch-date">To be announced</div><div class="v">Date</div></div>
-          <div class="stat"><div class="k" id="launch-time">TBA</div><div class="v">Time, online</div></div>
-          <div class="stat"><div class="k">4</div><div class="v">Universities, one room</div></div>
-          <div class="stat"><div class="k">Free</div><div class="v">Registration required</div></div>
-        </div>
-
-        <div style="margin-top:26px" class="reveal">
-          <h3 style="font-size:19px;margin-bottom:14px">What to expect</h3>
-          <ul class="ticks">
-            <li><b>Fully online</b> — the joining link is emailed to you after you register.</li>
-            <li><b>Pathway students only</b>, for now — you sign in with your university email to register.</li>
-            <li><b>No prerequisites</b> — nothing to install, nothing to prepare, no experience assumed.</li>
-            <li><b>The people on your route</b> — students on the same pathway at three other universities.</li>
-          </ul>
-          <p class="fineprint">An introductory session. Come as you are — nothing to prepare, nothing to install.</p>
-        </div>
-      </div>
+  <!-- 06 · faq -->
+  <section class="chapter" id="faq" aria-labelledby="faq-title">
+    <p class="eyebrow" data-scramble>06 — Questions</p>
+    <h2 id="faq-title" class="display-2" data-split-lines>Short answers.</h2>
+    <div class="faq">
+      <details data-row><summary>Do I need to know how to code?</summary><p>No. The first workshop assumes you've never written a line.</p></details>
+      <details data-row><summary>Who can join?</summary><p>Students on the pathway at Anurag, Chitkara, Rajalakshmi or Shiv Nadar. Every branch, every year.</p></details>
+      <details data-row><summary>Does it cost anything?</summary><p>No. No membership fee, no hidden fee, no "premium" tier.</p></details>
+      <details data-row><summary>Is it one college's club?</summary><p>No. It's independent and run equally across all four universities.</p></details>
+      <details data-row><summary>How do I hear about sessions?</summary><p>Join the club and you're added to the group. Every session is announced there first.</p></details>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- benefits -->
-<section id="benefits">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="eyebrow">04 — What you get</span>
-      <h2>Built for every stage of the pathway</h2>
-      <p>Not only for people who already build things. Find the row that describes you.</p>
-    </div>
-
-    <div class="grid-3">
-      <div class="cell reveal">
-        <span class="num">Newly on the pathway</span>
-        <h3>A way in that assumes nothing</h3>
-        <p>Coding Foundations, and people to learn it with.</p>
-      </div>
-      <div class="cell reveal">
-        <span class="num">Mid-pathway</span>
-        <h3>Fluency before you need it</h3>
-        <p>Certifications and tracks that build the baseline before you need it.</p>
-      </div>
-      <div class="cell reveal">
-        <span class="num">Approaching transition</span>
-        <h3>A portfolio that reads abroad</h3>
-        <p>Shipped work, reviewed, and legible outside India.</p>
-      </div>
-      <div class="cell reveal">
-        <span class="num">No peer group at home</span>
-        <h3>The cohort your campus doesn't have</h3>
-        <p>Three other universities on the same route. That is the whole point.</p>
-      </div>
-      <div class="cell reveal">
-        <span class="num">Aspiring leaders</span>
-        <h3>Real governance experience</h3>
-        <p>Cross-institutional council roles, cohort ownership, sponsor relationships and a documented technical leadership record.</p>
-      </div>
-      <div class="cell reveal">
-        <span class="num">Everyone</span>
-        <h3>Recognition that travels</h3>
-        <p>Certificates for LinkedIn, and a real GitHub history.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- tiers -->
-<section id="tiers">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="eyebrow">05 — Membership</span>
-      <h2>Three tiers, each earned</h2>
-      <p>Open to any student with active pathway status. Renewed each year.</p>
-    </div>
-
-    <div class="grid-3">
-      <div class="cell reveal">
-        <span class="num">Tier 01</span>
-        <h3>Learner</h3>
-        <p><b>Entry:</b> active pathway status. Open registration, no application beyond that.</p>
-        <p>Full access to Skill Tracks, Build Nights and certification resources.</p>
-      </div>
-      <div class="cell reveal">
-        <span class="num">Tier 02</span>
-        <h3>Builder</h3>
-        <p><b>Entry:</b> complete one Skill Track and ship two or more reviewed projects in a semester.</p>
-        <p>Official recognised title, priority access to certification seats and mentorship, and a vote in board elections.</p>
-      </div>
-      <div class="cell reveal">
-        <span class="num">Tier 03</span>
-        <h3>Lead</h3>
-        <p><b>Entry:</b> nominated from top-performing Builders by the board.</p>
-        <p>Runs Skill Track cohorts and Build Nights. The board-track pathway.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- council -->
-<section id="council">
-  <div class="wrap">
-    <div class="split">
-      <div class="sec-head reveal" style="margin-bottom:0">
-        <span class="eyebrow">06 — Who runs it</span>
-        <h2>The council</h2>
-        <p>A board across four universities, with three working teams beneath it: Tech, Marketing, Operations. Seats are applied for.</p>
-        <p style="margin-top:16px">
-          <a class="btn" href="council.html">Apply to the council</a>
-        </p>
-      </div>
-
-      <div class="reveal">
-        <h3 style="font-size:19px;margin-bottom:14px">Working teams</h3>
-        <ul class="ticks">
-          <li>Tech — building and maintaining the club's technical projects and skill sessions</li>
-          <li>Marketing — brand, outreach, and recruitment across all four campuses</li>
-          <li>Operations — running events, logistics, and day-to-day coordination</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- calendar -->
-<section id="calendar">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="eyebrow">07 — Timeline</span>
-      <h2>What runs, and when*</h2>
-      <p>One date is fixed. Everything after it is announced in the group as it is confirmed.</p>
-    </div>
-
-    <div class="cal">
-      <div class="m flag"><span class="mo">30 September</span><p>Orientation, 7:00 PM IST, online. What the club runs, a live game with prizes.</p></div>
-      <div class="m"><span class="mo">Right after</span><p>Council applications open: Tech, Marketing and Operations. Every registered student can apply.</p></div>
-      <div class="m"><span class="mo">Next</span><p>First workshop and first build night. Dates announced in the group.</p></div>
-      <div class="m"><span class="mo">Then</span><p>Skill tracks and hackathons, once the founding council is in place.</p></div>
-    </div>
-    <p class="fineprint">*Provisional. Only the orientation date is fixed; the rest may change as the club forms.</p>
-  </div>
-</section>
-
-<!-- roadmap -->
-<section id="roadmap">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="eyebrow">08 — Where this goes</span>
-      <h2>Three-year plan*</h2>
-      <p>Written down so it can be held to. Year one is the one being built right now.</p>
-    </div>
-
-    <div class="road">
-      <div class="yr reveal">
-        <span class="tag-y">Year 1 · 2026–27</span>
-        <h3>Stand it up</h3>
-        <ul>
-          <li>Founding cohort recruited across partner universities</li>
-          <li>First Skill Track cohort launched</li>
-          <li>Certification pipeline live</li>
-          <li>Faculty Advisor onboarded, first Build Night held</li>
-        </ul>
-      </div>
-      <div class="yr reveal">
-        <span class="tag-y">Year 2 · 2027–28</span>
-        <h3>Prove it</h3>
-        <ul>
-          <li>First TSC Build Summit — the flagship hackathon</li>
-          <li>First industry sponsor onboarded</li>
-          <li>Alumni mentor network formalised</li>
-          <li>Project portfolio programme launched; membership expands to more partner universities</li>
-        </ul>
-      </div>
-      <div class="yr reveal">
-        <span class="tag-y">Year 3 · 2028–29</span>
-        <h3>Make it the standard</h3>
-        <ul>
-          <li>Recognised as the pathway's flagship technical skilling network</li>
-          <li>Build Summit run fully cross-institutionally</li>
-          <li>Measurable transition outcome tracking</li>
-          <li>Financial self-sufficiency through sponsorship</li>
-        </ul>
-      </div>
-    </div>
-    <p class="fineprint">*Directional, not a promise — priorities may shift as the club grows.</p>
-  </div>
-</section>
-
-<!-- badging -->
-<section id="badging">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="eyebrow">09 — Recognition</span>
-      <h2>Credentials that travel</h2>
-      <p>Portable recognition, on the two platforms people actually check.</p>
-    </div>
-
-    <div class="badges">
-      <div class="bd reveal">
-        <span class="pill solid">Tier 1 · From day one</span>
-        <h4>Digital certificates &amp; badges</h4>
-        <p>Signed certificates for Builders and Leads, formatted for LinkedIn.</p>
-      </div>
-      <div class="bd reveal">
-        <span class="pill">Tier 2 · Operational</span>
-        <h4>Identity, credits &amp; letters</h4>
-        <p>Digital ID, project credits, and letters of recommendation for Leads.</p>
-      </div>
-      <div class="bd reveal">
-        <span class="pill">Tier 3 · Growth</span>
-        <h4>Prizes, merch &amp; sponsored seats</h4>
-        <p>Prizes, merch and sponsored certification seats, once we have sponsors.</p>
-      </div>
-      <div class="bd reveal">
-        <span class="pill">Always</span>
-        <h4>A real GitHub history</h4>
-        <p>Your project work, pushed as real repositories under your own name.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- posters -->
-<section id="posters">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="eyebrow">10 — Share</span>
-      <h2>Posters</h2>
-      <p>Send one to someone on the pathway with you. Each carries a QR code and prints at A4.</p>
-    </div>
-
-    <div class="posters">
-      <div class="poster reveal">
-        <a href="assets/img/posters/tsc-poster1.png" download>
-          <img src="assets/img/posters/tsc-poster1.png" alt="Orientation poster — online, Wednesday 30 September" width="1055" height="1491" loading="lazy" decoding="async">
-        </a>
-        <div class="cap">
-          <h4>Orientation</h4>
-          <span><a href="assets/img/posters/tsc-poster1.png" download>Download A4 →</a></span>
-        </div>
-      </div>
-      <div class="poster reveal">
-        <a href="assets/img/posters/tsc-poster2.png" download>
-          <img src="assets/img/posters/tsc-poster2.png" alt="Council invitation poster — apply for a council seat" width="1055" height="1491" loading="lazy" decoding="async">
-        </a>
-        <div class="cap">
-          <h4>Council applications</h4>
-          <span><a href="assets/img/posters/tsc-poster2.png" download>Download A4 →</a></span>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- conduct -->
-<section id="conduct">
-  <div class="wrap">
-    <div class="split">
-      <div class="sec-head reveal" style="margin-bottom:0">
-        <span class="eyebrow">11 — How we behave</span>
-        <h2>Code of conduct</h2>
-        <p>Short, and enforced.</p>
-      </div>
-      <div class="reveal">
-        <ul class="ticks">
-          <li>All discourse in Skill Tracks, Build Nights and code review is respectful — <b>critique the work, never the person</b>.</li>
-          <li>Harassment, discrimination or exclusionary conduct of any kind is prohibited.</li>
-          <li>Submitted project work must be your own, with collaboration and external resources credited transparently.</li>
-          <li>The council engages with technology strictly for educational and career-development purposes. It <b>does not endorse any political party, government or ideology</b>, and does not organise protests or advocacy campaigns.</li>
-          <li>Concerns go in writing to the General Secretary, escalate to the Faculty Advisor, and are handled confidentially and without prejudice to whoever raised them.</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- faq -->
-<section id="faq">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="eyebrow">12 — Questions</span>
-      <h2>Before you enrol</h2>
-    </div>
-
-    <div class="reveal">
-      <details>
-        <summary>Do I need to know how to code?</summary>
-        <p>No. Coding Foundations starts from zero — no experience assumed.</p>
-      </details>
-      <details>
-        <summary>Who can join?</summary>
-        <p>Any student with active pathway status at Anurag, Chitkara, Rajalakshmi or Shiv Nadar. Every branch, every year.</p>
-      </details>
-      <details>
-        <summary>Is this a club at one college?</summary>
-        <p>No. It is independent and spans all four universities equally.</p>
-      </details>
-      <details>
-        <summary>What actually happens at Orientation?</summary>
-        <p>The club’s opening session. About an hour, online: what we run this year, and a game with prizes.</p>
-      </details>
-      <details>
-        <summary>Do I need to bring or install anything?</summary>
-        <p>Nothing. It runs online and there is nothing to install.</p>
-      </details>
-      <details>
-        <summary>What does it cost?</summary>
-        <p>Nothing. Membership, Skill Tracks, Build Nights and Orientation are free to students on the pathway.</p>
-      </details>
-      <details>
-        <summary>How much time does it take?</summary>
-        <p>Build Nights are weekly and drop-in. Tracks run a few weeks, one session each.</p>
-      </details>
-      <details>
-        <summary>What happens to my data?</summary>
-        <p>Stored securely, seen only by the team that needs them, never shared outside the council.</p>
-      </details>
-    </div>
-  </div>
-</section>
-
+  <!-- 07 · close -->
+  <section class="finale" aria-labelledby="final-title">
+    <h2 id="final-title" class="display" data-split-lines>Start<br><em>building.</em></h2>
+    <a class="btn btn-xl magnetic" href="launch.html" data-fade>Join the club<span aria-hidden="true">↗</span></a>
+  </section>
 </main>
 
-<!-- two doors -->
-<section id="join" style="border-bottom:none">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="eyebrow">13 — Two ways in</span>
-      <h2>Pick your door</h2>
-      <p id="join-note">Registration is open now. Council applications open after Orientation.</p>
-    </div>
-
-    <div class="doors">
-      <div class="door reveal">
-        <span class="eyebrow">For everyone</span>
-        <h3>Register — 30 September</h3>
-        <p>Two minutes. Online, Wednesday 30 September.</p>
-        <a class="btn big" href="launch.html">Register →</a>
-      </div>
-      <div class="door reveal" id="join-council-door">
-        <span class="eyebrow">For prospective council members</span>
-        <h3>Apply to the council</h3>
-        <p id="join-council-copy">Three teams, plus board seats. Opens after Orientation.</p>
-        <a class="btn big ghost" href="council.html" id="join-council-cta">Apply →</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="band">
-  <div class="wrap">
+<footer class="foot">
+  <div class="foot-grid">
     <div>
-      <h2>Learn by<span>Building</span></h2>
-      <p>Built in public, by the people who show up.</p>
+      <p class="foot-brand">Tech &amp; Skills Council</p>
+      <p class="foot-sub">Learn by building.</p>
     </div>
-    <a class="btn big" href="https://github.com/tech-skills-council">See our GitHub</a>
-  </div>
-</section>
-
-<footer>
-  <div class="wrap">
-    <div class="f-col">
-      <h5>Council</h5>
-      <a href="#programme">Programme</a>
-      <a href="#launch">Orientation</a>
-      <a href="#benefits">Benefits</a>
-      <a href="#tiers">Membership</a>
-    </div>
-    <div class="f-col">
-      <h5>Take part</h5>
-      <a href="launch.html">Register — 30 September</a>
-      <a href="council.html">Apply to the council</a>
-      <a href="#posters">Posters</a>
-      <a href="#faq">FAQ</a>
-    </div>
-    <div class="f-col">
-      <h5>Contact</h5>
+    <nav aria-label="Footer">
+      <a href="launch.html">Join the club</a>
+      <a href="council.html">Council</a>
+      <a href="programme.html">Full programme</a>
+      <a href="programme.html#conduct">Code of conduct</a>
+    </nav>
+    <nav aria-label="Contact and legal">
       <a href="mailto:techskillscouncil@gmail.com">techskillscouncil@gmail.com</a>
-      <a href="https://github.com/tech-skills-council">github.com/tech-skills-council</a>
+      <a href="https://github.com/tech-skills-council">GitHub</a>
       <a href="privacy.html">Privacy</a>
-      <a href="terms.html">Terms of use</a>
-      <span>Primarily online · Anurag University · Chitkara University · Rajalakshmi Engineering College · Shiv Nadar University</span>
-    </div>
-    <p class="f-legal">
-      Tech &amp; Skills Council — an independent, cross-university club with equal governance across all four
-      partner universities. The club engages with technology strictly for educational and career-development
-      purposes and does not endorse any political party, government or ideology.
-      © <span id="year">2026</span> Tech &amp; Skills Council.
-    </p>
+      <a href="terms.html">Terms</a>
+    </nav>
   </div>
+  <p class="legal">An independent, cross-university club with equal governance across Anurag University, Chitkara University, Rajalakshmi Engineering College and Shiv Nadar University. For educational and career-development purposes only; it does not endorse any political party, government or ideology. © <span id="year">2026</span> Tech &amp; Skills Council.</p>
 </footer>
 
 <script src="config.js"></script>
-<script src="assets/js/main.js"></script>
-<script>
-  (function () {
-    var cfg = window.TSC_CONFIG || {};
-    var date = document.getElementById('launch-date');
-    if (date && cfg.LAUNCH_DATE_LABEL && cfg.LAUNCH_DATE_LABEL !== 'Date to be announced') {
-      date.textContent = cfg.LAUNCH_DATE_LABEL;
-    }
-    var when = document.getElementById('orientation-when');
-    if (when && cfg.LAUNCH_DATE_LABEL) {
-      when.textContent = 'Orientation: ' + cfg.LAUNCH_DATE_LABEL.replace(/,? 20\d\d$/, '') +
-        (cfg.LAUNCH_TIME_LABEL ? ' · ' + cfg.LAUNCH_TIME_LABEL : '');
-    }
-    var dur = document.getElementById('launch-duration');
-    if (dur && cfg.LAUNCH_DURATION_LABEL) {
-      dur.textContent = cfg.LAUNCH_DURATION_LABEL;
-    }
-    var time = document.getElementById('launch-time');
-    if (time && cfg.LAUNCH_TIME_LABEL) {
-      time.textContent = cfg.LAUNCH_TIME_LABEL;
-    }
-
-    /* Council applications are opened and closed from config.js — see the
-       same flag in council.html. Reflect it here too, so "Pick your door"
-       doesn't invite people into a form that just shows a closed notice. */
-    if (!cfg.COUNCIL_APPLICATIONS_OPEN) {
-      var joinNote = document.getElementById('join-note');
-      if (joinNote) joinNote.textContent = 'Orientation is open now. Council applications open after Orientation.';
-
-      var councilCopy = document.getElementById('join-council-copy');
-      if (councilCopy) councilCopy.textContent =
-        'Opening soon. Three working teams — Tech, Marketing and Operations — plus board seats for the partner ' +
-        'campuses: the group that decides what the council actually does. Seats open once the founding cohort has ' +
-        'launched; come to Orientation first.';
-
-      var councilCta = document.getElementById('join-council-cta');
-      if (councilCta) councilCta.textContent = 'Learn more →';
-    }
-  })();
-</script>
+<script src="assets/vendor/gsap/gsap.min.js" defer></script>
+<script src="assets/vendor/gsap/ScrollTrigger.min.js" defer></script>
+<script src="assets/vendor/gsap/SplitText.min.js" defer></script>
+<script src="assets/vendor/gsap/ScrambleTextPlugin.min.js" defer></script>
+<script src="assets/js/world.min.js" defer></script>
+<script src="assets/js/home.js" defer></script>
 </body>
 </html>
