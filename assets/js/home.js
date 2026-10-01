@@ -6,7 +6,7 @@
    - word reveals and scrubbed statement: pace reading, one idea at a time
    - pinned pan (programme) and card stack (membership): show sets as sets
    - handoff blur: the previous chapter recedes as the next arrives
-   - ripples: the world reacts to the pointer, clicks and rain
+   - ripples: the world reacts to the pointer, clicks, and code symbols landing on the water
    No JS: static page. Reduced motion: no animation, no pinning, still world. */
 (function () {
   'use strict';

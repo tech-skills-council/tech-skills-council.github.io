@@ -1,8 +1,9 @@
 /* Tech & Skills Council: "Night Build" world, v2.
    Original scene: a flooded corridor of dark monoliths carrying glowing code
-   screens, a maroon and gold moon whose light glitters across the water, rain,
+   screens, a maroon and gold moon whose light glitters across the water, code
+   symbols that drift down like leaves and ripple the water where they land,
    floating beacons, and the council's bracket mark as a gate.
-   Post: cursor/touch/rain driven water ripples (wave simulation), bloom,
+   Post: cursor/touch/symbol-driven water ripples (wave simulation), bloom,
    chromatic fringe, film grain, vignette.
    window.TSCWorld.init(canvas, opts) -> { setProgress(p), pulse(x, y, s), destroy() } */
 import {
@@ -11,7 +12,8 @@ import {
   InstancedMesh, Object3D, HemisphereLight, DirectionalLight, PointLight,
   CanvasTexture, Sprite, SpriteMaterial, BufferGeometry, BufferAttribute,
   Points, LineSegments, AdditiveBlending, Group, SRGBColorSpace, Vector2, Vector3, MathUtils,
-  WebGLRenderTarget, HalfFloatType, LinearFilter, RGBAFormat
+  WebGLRenderTarget, HalfFloatType, LinearFilter, RGBAFormat,
+  Matrix4, Quaternion, Euler, DoubleSide, InstancedBufferAttribute
 } from 'three';
 
 const GOLD = 0xffc627, BG = 0x07050a, FOG = new Color(0x0b0710);
@@ -140,15 +142,30 @@ export function init(canvas, opts = {}) {
   /* water: reflective surface with moon glitter, drawn over the mirrored world */
   const water = new Mesh(new PlaneGeometry(700, 700), new ShaderMaterial({
     transparent: true, depthWrite: false,
-    uniforms: { uTime: { value: 0 }, uCam: { value: new Vector3() }, uMoon: { value: MOON }, uFog: { value: FOG }, uDen: { value: scene.fog.density } },
+    uniforms: { uTime: { value: 0 }, uCam: { value: new Vector3() }, uMoon: { value: MOON }, uFog: { value: FOG }, uDen: { value: scene.fog.density },
+      uImp: { value: Array.from({ length: 12 }, () => new Vector3(0, 0, -100)) } },
     vertexShader: `varying vec3 vW; void main(){ vec4 w = modelMatrix*vec4(position,1.); vW = w.xyz; gl_Position = projectionMatrix*viewMatrix*w; }`,
-    fragmentShader: `uniform float uTime; uniform vec3 uCam; uniform vec3 uMoon; uniform vec3 uFog; uniform float uDen; varying vec3 vW;
+    fragmentShader: `uniform float uTime; uniform vec3 uCam; uniform vec3 uMoon; uniform vec3 uFog; uniform float uDen; uniform vec3 uImp[12]; varying vec3 vW;
       void main(){
         vec2 p = vW.xz; float t = uTime;
-        vec3 n = normalize(vec3(
+        vec3 n = vec3(
           0.05*sin(p.x*0.7 + t*1.1) + 0.035*sin(p.x*1.9 - p.y*0.6 + t*1.7) + 0.025*sin((p.x+p.y)*3.3 + t*2.6),
           1.0,
-          0.05*cos(p.y*0.8 + t*0.9) + 0.035*cos(p.y*2.1 + p.x*0.5 - t*1.4) + 0.025*cos((p.x-p.y)*2.9 + t*2.2)));
+          0.05*cos(p.y*0.8 + t*0.9) + 0.035*cos(p.y*2.1 + p.x*0.5 - t*1.4) + 0.025*cos((p.x-p.y)*2.9 + t*2.2));
+        // rings where code symbols land: two crests travelling outwards and fading
+        float glow = 0.;
+        for (int i = 0; i < 12; i++) {
+          float age = t - uImp[i].z;
+          if (age > 0. && age < 4.5) {
+            vec2 dv = p - uImp[i].xy; float dd = length(dv) + 1e-4;
+            float k = exp(-age*0.9) * smoothstep(0., .12, age);
+            float w1 = exp(-pow((dd - age*2.4)*3.2, 2.)), w2 = exp(-pow((dd - age*1.5)*4.0, 2.)) * .6;
+            float w = (w1 + w2) * k;
+            n.xz += (dv/dd) * w * .42;
+            glow += w;
+          }
+        }
+        n = normalize(n);
         vec3 V = normalize(uCam - vW);
         vec3 R = reflect(-V, n);
         vec3 M = normalize(uMoon - vW);
@@ -156,7 +173,7 @@ export function init(canvas, opts = {}) {
         vec3 glitter = vec3(1., .74, .32) * (pow(m, 1400.)*9. + pow(m, 120.)*0.9 + pow(m, 18.)*0.12);
         vec3 sky = mix(vec3(.02,.012,.025), vec3(.16,.04,.09), smoothstep(0., .4, R.y));
         float fres = .03 + .97*pow(1. - max(V.y, 0.), 5.);
-        vec3 col = sky*fres + glitter;
+        vec3 col = sky*fres + glitter + vec3(1., .72, .3) * glow * .16;
         float a = mix(.62, .93, fres);
         float d = length(uCam - vW);
         float f = 1. - exp(-uDen*uDen*d*d);
@@ -183,25 +200,85 @@ export function init(canvas, opts = {}) {
   }));
   scene.add(dust);
 
-  /* rain */
-  const rn = mobile ? 320 : 900, rpos = new Float32Array(rn * 6), roff = new Float32Array(rn * 2), rseed = new Float32Array(rn * 2);
-  for (let i = 0; i < rn; i++) {
-    const x = (r() - 0.5) * 70, y = r() * 34, z = 30 - r() * 230, s = r();
-    rpos.set([x, y, z, x, y, z], i * 6); roff.set([0, 1], i * 2); rseed.set([s, s], i * 2);
+  /* falling code: symbols drift down like leaves and ripple the water where they land */
+  const GLYPHS = ['{', '}', '<', '/>', '=>', '()', ';', '&&', '||', '[]', '01', '#', '$', '++', '!=', '</>',
+    'λ', '∑', 'π', '%', '*', '@', '~', '?:', 'fn', 'if', '{}', '==', '>>', '::', '0x', '∞'];
+  const atlasCanvas = document.createElement('canvas'); atlasCanvas.width = 1024; atlasCanvas.height = 512;
+  const atlas = new CanvasTexture(atlasCanvas); atlas.colorSpace = SRGBColorSpace;
+  function drawAtlas() {
+    const g = atlasCanvas.getContext('2d'); g.clearRect(0, 0, 1024, 512);
+    g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#ffffff';
+    g.shadowColor = 'rgba(255,255,255,0.85)'; g.shadowBlur = 14;
+    GLYPHS.forEach((ch, i) => {
+      const size = ch.length > 2 ? 52 : ch.length > 1 ? 62 : 80;
+      g.font = '500 ' + size + 'px "Geist Mono", ui-monospace, Menlo, monospace';
+      g.fillText(ch, (i % 8) * 128 + 64, Math.floor(i / 8) * 128 + 66);
+    });
+    atlas.needsUpdate = true;
   }
-  const rg = new BufferGeometry();
-  rg.setAttribute('position', new BufferAttribute(rpos, 3)); rg.setAttribute('aOff', new BufferAttribute(roff, 1)); rg.setAttribute('aSeed', new BufferAttribute(rseed, 1));
-  const rain = new LineSegments(rg, new ShaderMaterial({
-    transparent: true, depthWrite: false, blending: AdditiveBlending,
-    uniforms: { uTime: { value: 0 } },
-    vertexShader: `uniform float uTime; attribute float aOff; attribute float aSeed; varying float vA;
-      void main(){ vec3 p = position; float sp = 16. + aSeed*10.;
-        p.y = mod(p.y - uTime*sp, 34.) + aOff*(0.9 + aSeed*0.8); p.x += aOff*0.12;
-        vec4 mv = modelViewMatrix*vec4(p,1.); vA = smoothstep(90., 6., -mv.z)*(0.10 + aSeed*0.16)*(1. - aOff*0.6);
-        gl_Position = projectionMatrix*mv; }`,
-    fragmentShader: `varying float vA; void main(){ gl_FragColor = vec4(.95, .82, .86, vA); }`
-  }));
-  scene.add(rain);
+  drawAtlas();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(drawAtlas);
+
+  const GN = mobile ? 34 : 72;
+  const glyphGeo = new PlaneGeometry(1, 1);
+  const cells = new Float32Array(GN), tints = new Float32Array(GN);
+  for (let i = 0; i < GN; i++) { cells[i] = Math.floor(r() * GLYPHS.length); tints[i] = r(); }
+  glyphGeo.setAttribute('aCell', new InstancedBufferAttribute(cells, 1));
+  glyphGeo.setAttribute('aTint', new InstancedBufferAttribute(tints, 1));
+  const glyphMat = (op) => new ShaderMaterial({
+    transparent: true, depthWrite: false, side: DoubleSide,
+    uniforms: { tAtlas: { value: atlas }, uOpacity: { value: op } },
+    vertexShader: `attribute float aCell; attribute float aTint; varying vec2 vUv; varying float vT; varying float vA;
+      void main(){ vec2 c = vec2(mod(aCell, 8.), floor(aCell / 8.));
+        vUv = vec2((uv.x + c.x) / 8., (uv.y + (3. - c.y)) / 4.);
+        vec4 mv = modelViewMatrix * instanceMatrix * vec4(position, 1.);
+        float dz = -mv.z; vA = smoothstep(110., 12., dz) * smoothstep(3., 8., dz); vT = aTint;
+        gl_Position = projectionMatrix * mv; }`,
+    fragmentShader: `uniform sampler2D tAtlas; uniform float uOpacity; varying vec2 vUv; varying float vT; varying float vA;
+      void main(){ float a = texture2D(tAtlas, vUv).a * vA * uOpacity; if (a < .01) discard;
+        vec3 col = vT < .62 ? vec3(1., .78, .2) : vT < .86 ? vec3(.92, .32, .5) : vec3(.96, .93, .94);
+        gl_FragColor = vec4(col * 1.45, a);
+        #include <colorspace_fragment>
+      }`
+  });
+  const glyphs = new InstancedMesh(glyphGeo, glyphMat(1), GN);
+  glyphs.frustumCulled = false; glyphs.renderOrder = 1; scene.add(glyphs);
+  const glyphMirror = new InstancedMesh(glyphGeo, glyphMat(0.32), GN);
+  glyphMirror.instanceMatrix = glyphs.instanceMatrix; glyphMirror.frustumCulled = false; glyphMirror.renderOrder = 1;
+  const glyphMirrorGroup = new Group(); glyphMirrorGroup.scale.y = -1; glyphMirrorGroup.add(glyphMirror); scene.add(glyphMirrorGroup);
+
+  const G = Array.from({ length: GN }, () => ({}));
+  const gm = new Matrix4(), gq = new Quaternion(), ge = new Euler(), gp = new Vector3(), gs = new Vector3(), proj = new Vector3();
+  const impacts = water.material.uniforms.uImp.value; let impK = 0;
+  function spawn(o, first, camZ) {
+    o.x = (r() - 0.5) * 26; o.z = camZ - 6 - r() * 75;
+    o.y = first ? 1 + r() * 20 : 15 + r() * 9;
+    o.vy = 1.1 + r() * 1.4; o.sa = 0.6 + r() * 1.6; o.sf = 0.5 + r() * 0.9; o.ph = r() * 6.28;
+    o.rx = 0.4 + r() * 0.8; o.ry = 0.3 + r() * 0.9; o.rz = 0.3 + r() * 0.7; o.s = 1.0 + r() * 1.1;
+  }
+  G.forEach(o => spawn(o, true, 20));
+  function land(o, t) {
+    const x = o.x + Math.sin(t * o.sf + o.ph) * o.sa;
+    impacts[impK].set(x, o.z, t); impK = (impK + 1) % impacts.length;
+    proj.set(x, 0, o.z).project(camera);
+    const dist = Math.hypot(x - camera.position.x, o.z - camera.position.z);
+    if (proj.z < 1 && Math.abs(proj.x) < 1 && Math.abs(proj.y) < 1 && dist < 40) addDrop((proj.x + 1) / 2, (proj.y + 1) / 2, 0.22 + Math.random() * 0.2);
+  }
+  function updateGlyphs(t, dt) {
+    const cz = camera.position.z;
+    for (let i = 0; i < GN; i++) {
+      const o = G[i];
+      // leaf fall: sinks faster on the downswing, floats at the turn
+      o.y -= o.vy * (0.65 + 0.35 * Math.cos(t * o.sf * 2 + o.ph)) * dt;
+      if (o.y <= 0.02) { land(o, t); spawn(o, false, cz); }
+      else if (o.z > cz + 4 || o.z < cz - 95) spawn(o, false, cz);
+      gp.set(o.x + Math.sin(t * o.sf + o.ph) * o.sa, o.y, o.z);
+      ge.set(Math.sin(t * o.rx + o.ph) * 0.45, Math.sin(t * o.ry * 0.6 + o.ph) * 0.9, Math.sin(t * o.rz + o.ph) * 0.5);
+      gq.setFromEuler(ge); gs.set(o.s, o.s, o.s);
+      glyphs.setMatrixAt(i, gm.compose(gp, gq, gs));
+    }
+    glyphs.instanceMatrix.needsUpdate = true;
+  }
 
   /* ---------------- post: ripple sim + bloom + grade ---------------- */
   const fsCam = new OrthographicCamera(-1, 1, 1, -1, 0, 1), fsScene = new Scene();
@@ -264,7 +341,7 @@ export function init(canvas, opts = {}) {
         col += vec3(1., .82, .45) * spec * .35;
         float v = length(cc * vec2(uAspect, 1.));
         col *= mix(1., smoothstep(1.1, .25, v), .75);
-        col += (hash(vUv * uRes + fract(uTime * 7.) * 100.) - .5) * .028;
+        col += (hash(vUv * uRes + fract(uTime * 7.) * 100.) - .5) * .02;
         gl_FragColor = vec4(max(col, 0.), 1.);
         #include <colorspace_fragment>
       }`
@@ -315,7 +392,7 @@ export function init(canvas, opts = {}) {
   }
 
   const t0 = performance.now();
-  let lastRain = 0, lastPX = -1, lastPY = -1;
+  let lastT = 0, lastPX = -1, lastPY = -1;
   function frame() {
     if (!alive) return;
     const t = (performance.now() - t0) / 1000;
@@ -323,15 +400,12 @@ export function init(canvas, opts = {}) {
       current += (target - current) * 0.075;
       cmx += (mx - cmx) * 0.05; cmy += (my - cmy) * 0.05;
       dust.material.uniforms.uTime.value = t;
-      rain.material.uniforms.uTime.value = t;
       water.material.uniforms.uTime.value = t;
       screens.children.forEach((s, i) => { s.material.opacity = 0.75 + Math.sin(t * 1.3 + i) * 0.15; });
       beacons.forEach(b => { b.position.y = b.userData.y + Math.sin(t * 0.9 + b.userData.p) * 0.4; });
-      if (t - lastRain > (mobile ? 0.5 : 0.32)) {          // raindrops landing on the lower half of the view
-        lastRain = t; addDrop(Math.random(), Math.random() * 0.3, 0.1 + Math.random() * 0.16);
-      }
     }
     placeCamera(current);
+    updateGlyphs(t, still ? 0 : Math.min(0.05, t - lastT)); lastT = t;
     // keep the mirrored world in sync with any animation above
     mirror.children.forEach((c, i) => { if (c.isSprite) c.position.y = world.children[i].position.y; });
 
