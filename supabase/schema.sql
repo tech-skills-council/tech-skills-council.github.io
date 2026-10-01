@@ -310,3 +310,28 @@ alter table public.launch_registrations
       and char_length(regexp_replace(phone, '\D', '', 'g')) >= 7
     )
   ) not valid;
+
+-- ------------------------------------------------------------
+-- 11. Default privileges closed — 1 October 2026
+--
+-- Audit of the live project: RLS is on for every table, there are no
+-- policies, anon/authenticated hold no grants on any existing table, and
+-- neither SECURITY DEFINER function is executable by anon. Clean.
+--
+-- The one door left open was for the FUTURE: Supabase's default
+-- privileges grant anon and authenticated full rights on every new table,
+-- sequence and function created in public. Anyone who later adds a table
+-- from the dashboard and forgets to enable RLS would publish it to the
+-- whole internet through the anon key. These statements make new objects
+-- private by default; grant access deliberately if one ever needs it.
+-- Safe to re-run.
+-- ------------------------------------------------------------
+
+alter default privileges for role postgres in schema public
+  revoke all on tables from anon, authenticated;
+alter default privileges for role postgres in schema public
+  revoke all on sequences from anon, authenticated;
+alter default privileges for role postgres in schema public
+  revoke all on functions from anon, authenticated, public;
+
+revoke all on all sequences in schema public from anon, authenticated;
