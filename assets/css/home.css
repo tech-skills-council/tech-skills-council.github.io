@@ -61,6 +61,26 @@ main, .foot, .nav { position: relative; z-index: 2; }
 .hud-bar { width: 90px; height: 1px; background: rgba(244, 238, 240, .25); overflow: hidden; }
 .hud-bar i { display: block; height: 100%; background: var(--gold); transform-origin: left; transform: scaleX(0); }
 
+/* chapter rail (desktop) */
+.rail { position: fixed; right: 22px; top: 50%; translate: 0 -50%; z-index: 25; display: flex; flex-direction: column; gap: 4px; }
+.rail a { position: relative; display: flex; align-items: center; justify-content: flex-end; gap: 10px; height: 26px; text-decoration: none; color: var(--ink-3); font: 500 10.5px var(--mono); letter-spacing: .14em; }
+.rail a::after { content: ""; width: 14px; height: 1px; background: currentColor; transition: width .5s var(--ease), background .3s; }
+.rail span { opacity: 0; translate: 6px 0; transition: opacity .3s, translate .4s var(--ease); }
+.rail i { position: absolute; right: 64px; font-style: normal; white-space: nowrap; text-transform: uppercase; opacity: 0; translate: 8px 0; transition: opacity .3s, translate .4s var(--ease); color: var(--ink); }
+.rail a:hover span, .rail a.on span { opacity: 1; translate: 0 0; }
+.rail a:hover i { opacity: 1; translate: 0 0; }
+.rail a.on { color: var(--gold); }
+.rail a.on::after, .rail a:hover::after { width: 30px; }
+
+/* foreground depth: huge out-of-focus code marks drifting in front of the content */
+.fg { position: absolute; z-index: 3; pointer-events: none; user-select: none; font: 400 clamp(220px, 34vw, 520px)/1 var(--mono); color: rgba(255, 198, 39, .07); filter: blur(10px); }
+.hero .fg0 { right: 6%; top: 8%; } .hero .fg1 { left: 38%; bottom: -20%; color: rgba(196, 58, 106, .08); }
+.why .fg0 { right: 10%; bottom: -10%; }
+.campuses-sec .fg0 { left: -6%; top: 6%; color: rgba(196, 58, 106, .07); } .campuses-sec .fg1 { right: 4%; bottom: -12%; }
+.proof-sec .fg0 { left: 44%; top: -6%; }
+.join-sec .fg0 { right: 8%; top: 12%; color: rgba(196, 58, 106, .07); }
+.finale .fg0 { right: 4%; top: 2%; }
+
 /* ---------------- buttons ---------------- */
 .btn { --h: 54px; display: inline-flex; align-items: center; gap: 10px; height: var(--h); padding: 0 26px; border-radius: 999px; background: var(--gold); color: #140a0f; text-decoration: none; font-weight: 600; font-size: 15.5px; white-space: nowrap; transition: background .3s, box-shadow .4s; }
 .btn span { display: inline-block; transition: transform .5s var(--ease); }
@@ -81,10 +101,9 @@ em { font-style: italic; color: var(--gold); }
 .display em, .display-2 em { font-weight: 500; }
 /* SplitText line masks clip with overflow; give italics and descenders (y, g, p) room */
 .split-line-mask { padding: 0 .16em .26em 0; margin: 0 -.16em -.26em 0; }
-.hero h1 .char { will-change: transform, filter; }
 
 /* big outlined vertical words that drift behind each chapter */
-.ghost { position: absolute; right: calc(var(--pad) * .6); top: 50%; translate: 0 -50%; writing-mode: vertical-rl; font: 600 clamp(110px, 17vw, 270px)/.82 var(--display); letter-spacing: -.02em; color: transparent; -webkit-text-stroke: 1px rgba(255, 198, 39, .22); pointer-events: none; user-select: none; z-index: 0; }
+.ghost { position: absolute; right: calc(var(--pad) + 36px); top: 50%; translate: 0 -50%; writing-mode: vertical-rl; font: 600 clamp(110px, 17vw, 270px)/.82 var(--display); letter-spacing: -.02em; color: transparent; -webkit-text-stroke: 1px rgba(255, 198, 39, .22); pointer-events: none; user-select: none; z-index: 0; }
 
 /* ---------------- sections ---------------- */
 .hero, .chapter, .finale, .pan-head { padding-left: var(--pad); padding-right: var(--pad); }
@@ -129,15 +148,27 @@ em { font-style: italic; color: var(--gold); }
 
 /* membership: sticky stack */
 .tiers-sec { display: block; }
-.stack { margin-top: 56px; max-width: 980px; }
-.tier { position: relative; padding: 36px 36px 34px; border: 1px solid var(--line); border-radius: var(--r); background: linear-gradient(150deg, #170d18, #0d080f 70%); margin-bottom: 22px; transform-origin: center top; box-shadow: 0 -20px 60px -30px rgba(0, 0, 0, .8); }
-.tier:nth-child(2) { background: linear-gradient(150deg, #22101b, #100810 70%); }
-.tier:nth-child(3) { background: linear-gradient(150deg, #3a1226, #160a12 70%); border-color: rgba(255, 198, 39, .35); }
-.tier-k { margin: 0; font: 500 11px var(--mono); letter-spacing: .2em; text-transform: uppercase; color: var(--gold); }
-.tier h3 { font: 500 clamp(54px, 6vw, 92px)/1 var(--display); margin: 10px 0 22px; }
-.tier dl { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; margin: 0; }
-.tier dt { font: 500 10.5px var(--mono); letter-spacing: .2em; text-transform: uppercase; color: var(--ink-3); }
-.tier dd { margin: 6px 0 0; color: var(--ink-2); }
+.stack { margin-top: 56px; max-width: 980px; padding-bottom: 6vh; }
+.tier {
+  --lit: 1; --dim: 0;
+  position: sticky; top: calc(100px + var(--i, 0) * 28px);
+  overflow: hidden; padding: 38px 38px 36px; border-radius: var(--r);
+  border: 1px solid rgba(255, 198, 39, calc(.12 + var(--lit) * .45));
+  background: radial-gradient(120% 140% at 100% 0%, rgba(255, 198, 39, calc(var(--lit) * .14)), transparent 55%), var(--tier-bg);
+  box-shadow: 0 30px 80px -30px rgba(0, 0, 0, .9), 0 0 calc(var(--lit) * 70px) -18px rgba(255, 198, 39, .45);
+  transform-origin: center top; margin-bottom: 16vh;
+}
+.tier:last-child { margin-bottom: 0; }
+.tier:nth-child(1) { --tier-bg: linear-gradient(150deg, #3a1428, #1c0b16 72%); }
+.tier:nth-child(2) { --tier-bg: linear-gradient(150deg, #5a1934, #250c1b 72%); }
+.tier:nth-child(3) { --tier-bg: linear-gradient(150deg, #8c1d40, #3a0f22 75%); }
+.tier::after { content: ""; position: absolute; inset: 0; background: rgba(7, 5, 10, .5); opacity: var(--dim); pointer-events: none; }
+.tier-num { position: absolute; right: 22px; top: -18px; font: 600 200px/1 var(--display); color: transparent; -webkit-text-stroke: 1px rgba(255, 198, 39, calc(.15 + var(--lit) * .3)); pointer-events: none; }
+.tier-k { position: relative; margin: 0; font: 500 11px var(--mono); letter-spacing: .2em; text-transform: uppercase; color: var(--gold); }
+.tier h3 { position: relative; font: 500 clamp(54px, 6vw, 92px)/1 var(--display); margin: 10px 0 24px; }
+.tier dl { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin: 0; padding-top: 22px; border-top: 1px solid rgba(244, 238, 240, .16); }
+.tier dt { font: 500 10.5px var(--mono); letter-spacing: .2em; text-transform: uppercase; color: rgba(255, 198, 39, .8); }
+.tier dd { margin: 6px 0 0; color: var(--ink); opacity: .86; }
 
 /* council */
 .teams { list-style: none; margin: 50px 0 0; padding: 0; max-width: 1200px; }
@@ -187,6 +218,11 @@ em { font-style: italic; color: var(--gold); }
 .faq details p { margin: 0 0 22px; color: var(--ink-2); max-width: 58ch; }
 .faq a { color: var(--gold); }
 
+/* finale: manifesto */
+.manifesto-lines { list-style: none; margin: 0 0 30px; padding: 0; }
+.manifesto-lines li { font: italic 500 clamp(30px, 4vw, 60px)/1.12 var(--display); letter-spacing: -.015em; color: var(--ink); }
+.manifesto-lines li:nth-child(even) { padding-left: clamp(24px, 6vw, 110px); }
+
 /* finale */
 .finale { min-height: 100dvh; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 30px; padding-top: 100px; padding-bottom: 100px; }
 .manifesto { max-width: 34ch; color: var(--ink-2); font-size: clamp(18px, 1.6vw, 22px); margin: 0 0 10px; }
@@ -224,7 +260,8 @@ html:not(.anim) .panel { width: auto; min-height: 0; }
 @media (max-width: 1000px) {
   .links { display: none; }
   .btn-sm { margin-left: auto; }
-  .hud { display: none; }
+  .hud, .rail { display: none; }
+  .fg { font-size: 60vw; opacity: .8; }
   .proof, .faq-wrap { grid-template-columns: 1fr; gap: 36px; }
   .teams li { grid-template-columns: 1fr; gap: 4px; padding: 14px 0 18px; }
   .team-desc { opacity: 1; translate: none; }
@@ -243,6 +280,7 @@ html:not(.anim) .panel { width: auto; min-height: 0; }
   .panel .num { font-size: 116px; }
   .tier { padding: 28px 24px; }
   .tier dl { grid-template-columns: 1fr; gap: 16px; }
+  .tier-num { font-size: 130px; right: 12px; top: -8px; }
   .steps { padding-left: 60px; }
   .step-n { left: -60px; }
   .ghost { font-size: 34vw; right: 0; }

@@ -247,12 +247,12 @@
 
     // honeypot
     if ((fd.get('company') || '').toString().length > 0) {
-      say('ok', 'Thanks — that has been recorded.');
+      say('ok', 'Thanks, that has been recorded.');
       return;
     }
     // humans take longer than this
     if (Date.now() - loadedAt < 4000) {
-      say('bad', 'That was quick — take another look and submit again.');
+      say('bad', 'That was quick. Take another look and submit again.');
       return;
     }
 
@@ -265,7 +265,7 @@
         say('bad', 'Please use your university email ID to register.');
       } else if (shortAnswers.length === bad.length) {
         say('bad', 'Please expand ' + listOf(shortAnswers) +
-                   ' — a few sentences gives the reading panel something to assess.');
+                   '. A few sentences gives the reading panel something to assess.');
       } else {
         say('bad', 'Please check ' + listOf(bad) + ' before submitting.');
       }
@@ -317,9 +317,10 @@
       })
       .then(function (r) {
         if (r.status === 201 || r.status === 200) {
+          // the address is handed over in sessionStorage, not the URL (history, referrers)
+          try { sessionStorage.setItem('tsc.thanks.email', data.email || ''); } catch (e) {}
           var qs = new URLSearchParams({
             'for': kind,
-            email: data.email || '',
             dup: r.body.duplicate ? '1' : '0'
           });
           window.location.href = 'thanks.html?' + qs.toString();
@@ -337,8 +338,8 @@
         if (r.status === 403) {
           if (r.body && r.body.error === 'applications_closed') {
             say('bad', 'Council applications are closed at the moment. ' +
-                       'They reopen after orientation \u2014 register for orientation and ' +
-                       'we will announce the date there.');
+                       'They open soon. Join the club and ' +
+                       'the date will be announced in the members group.');
             return;
           }
           if (r.body && r.body.error === 'email_not_allowed') {
@@ -352,7 +353,7 @@
         }
         if (r.status === 422 && r.body.field) {
           markBad([r.body.field]);
-          say('bad', 'Please check ' + listOf([r.body.field]) + ' — that value was not accepted.');
+          say('bad', 'Please check ' + listOf([r.body.field]) + '. That value was not accepted.');
           return;
         }
         if (r.status === 413) {
@@ -361,14 +362,14 @@
         }
         /* 500 not_configured / 502 store_failed are our fault, not theirs — say so,
            and make sure the applicant is not left thinking their answers were the problem. */
-        say('bad', 'Something on our side is not working — your answers were not saved. ' +
+        say('bad', 'Something on our side is not working, so your answers were not saved. ' +
                    'Please email ' + (cfg.CONTACT_EMAIL || 'the council') +
                    ' and we will register you by hand.');
       })
       .catch(function (err) {
         say('bad', err && err.name === 'AbortError'
           ? 'That took too long. Check your connection and try again.'
-          : 'Network trouble — check your connection and try again.');
+          : 'Network trouble. Check your connection and try again.');
       })
       .then(function () {
         clearTimeout(timer);

@@ -2,60 +2,54 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; connect-src 'self' https://*.supabase.co https://challenges.cloudflare.com; form-action 'self' https://accounts.google.com https://*.supabase.co">
-<title>Apply to the council — Tech &amp; Skills Council</title>
-<meta name="description" content="Apply for a seat on the founding council of the Tech &amp; Skills Council — three working teams across Anurag University, Chitkara University, Rajalakshmi Engineering College and Shiv Nadar University.">
-<meta name="theme-color" content="#8C1D40">
-<meta property="og:title" content="Apply to the council — Tech &amp; Skills Council">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; connect-src 'self' https://*.supabase.co https://challenges.cloudflare.com; form-action 'self' https://accounts.google.com https://*.supabase.co">
+<title>Apply to the council · Tech &amp; Skills Council</title>
+<meta name="description" content="Apply for a seat on the founding council of the Tech &amp; Skills Council · three working teams across Anurag University, Chitkara University, Rajalakshmi Engineering College and Shiv Nadar University.">
+<meta name="theme-color" content="#07050a">
+<meta property="og:title" content="Apply to the council · Tech &amp; Skills Council">
 <meta property="og:description" content="Three working teams and board seats, open to every partner campus.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://tech-skills-council.github.io/assets/img/posters/tsc-poster2.png">
 <meta property="og:url" content="https://tech-skills-council.github.io/council.html">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="assets/css/fonts.css">
 <link rel="stylesheet" href="assets/css/main.css">
+<link rel="stylesheet" href="assets/css/night.css">
 </head>
 <body>
 
-<nav class="nav">
-  <div class="wrap">
-    <a class="nav-logo" href="index.html" aria-label="Tech and Skills Council — home">
-      <svg viewBox="0 0 64 64" aria-hidden="true">
-        <path d="M18 8 H8 V56 H18" fill="none" stroke="#FFC627" stroke-width="5" stroke-linecap="square"/>
-        <path d="M46 8 H56 V56 H46" fill="none" stroke="#FFC627" stroke-width="5" stroke-linecap="square"/>
-        <rect x="22" y="41" width="22" height="7" fill="#FFFFFF"/>
-        <rect x="22" y="30" width="16" height="7" fill="#FFFFFF"/>
-        <rect x="22" y="19" width="10" height="7" fill="#FFFFFF"/>
-      </svg>
-      <span>Tech &amp; Skills Council</span>
-    </a>
-    <div class="nav-links">
-      <a href="index.html#programme">Programme</a>
-      <a href="index.html#council">The council</a>
-      <a href="index.html#faq">FAQ</a>
-      <a class="btn" href="launch.html">Register for Orientation</a>
-    </div>
-  </div>
-</nav>
+<header class="tnav">
+  <a class="brand" href="./" aria-label="Tech and Skills Council, home">
+    <svg viewBox="0 0 64 64" aria-hidden="true">
+      <path d="M18 8 H8 V56 H18" fill="none" stroke="#FFC627" stroke-width="5" stroke-linecap="square"/>
+      <path d="M46 8 H56 V56 H46" fill="none" stroke="#FFC627" stroke-width="5" stroke-linecap="square"/>
+      <rect x="22" y="41" width="22" height="7" fill="#F4EEF0"/>
+      <rect x="22" y="30" width="16" height="7" fill="#F4EEF0"/>
+      <rect x="22" y="19" width="10" height="7" fill="#F4EEF0"/>
+    </svg>
+    <span>Tech &amp; Skills Council</span>
+  </a>
+  <nav class="links" aria-label="Site">
+    <a href="./#run">Programme</a>
+    <a href="./#tiers">Membership</a>
+    <a href="council.html" aria-current="page">Council</a>
+    <a href="./#faq">FAQ</a>
+  </nav>
+  <a class="btn btn-sm" href="launch.html">Join<span aria-hidden="true">↗</span></a>
+</header>
 
-<header class="hero" style="padding:64px 0 44px">
+<header class="hero">
   <div class="wrap">
     <div class="hero-tag">
-      <span class="tag solid">A cross-university technical council</span>
       <span class="tag gold">Founding council</span>
-      <span class="tag">Anurag University · Chitkara University · Rajalakshmi Engineering College · Shiv Nadar University</span>
+      <span class="tag">Tech · Marketing · Operations</span>
     </div>
-    <h1 class="hero-title" style="font-size:clamp(40px,7.5vw,88px)">Build the<span class="gold">council</span></h1>
-    <p class="hero-lede">
-      Three working teams — Tech, Marketing and Operations — plus board seats reserved for the partner campuses,
-      with more teams opening as the council grows. This is the group that decides what the council actually
-      does — not a membership form.
-    </p>
-    <p class="hero-note" id="council-note">Applications close: to be announced · interviews run online · results announced on LinkedIn</p>
+    <h1 class="hero-title">Build the <em>council.</em></h1>
+    <p class="hero-lede">Three working teams (Tech, Marketing and Operations) plus board seats for the partner campuses. This is the group that decides what the club actually does.</p>
+    <p class="hero-note" id="council-note">Interviews run online · results announced on LinkedIn</p>
   </div>
 </header>
 
@@ -64,45 +58,24 @@
   <div class="wrap form-wrap">
     <p class="form-intro">
       Fifteen minutes, honestly answered, beats an hour of polish. We read the written answers first and the
-      credentials second — no prior council experience is needed, and every branch and year is welcome.
+      credentials second, no prior council experience is needed, and every branch and year is welcome.
       What we're looking for is people who will still be doing the work in week nine.
     </p>
 
     <!-- Shown instead of the form while COUNCIL_APPLICATIONS_OPEN is false. -->
     <div class="auth-gate" id="council-closed" hidden>
       <span class="auth-eyebrow">Opening soon</span>
-      <h3>Council applications open after Orientation</h3>
+      <h3>Council applications open soon</h3>
       <p>
-        We're filling the founding cohort first. Council and co-lead seats open once the club has launched
-        and we know who is actually turning up — which is the fairest way to pick the people who run it.
+        We're forming the founding cohort first. Council seats open once we know who is turning up,
+        which is the fairest way to pick the people who run it.
       </p>
-
-      <h4 style="font-size:15px;margin:6px 0 2px">How it works →</h4>
       <div class="beats" style="width:100%">
-        <div class="beat">
-          <div class="t">Step 1</div>
-          <div class="c">
-            <h4>Register for Orientation</h4>
-            <p>Two minutes, no seat required — this is where the founding cohort forms.</p>
-          </div>
-        </div>
-        <div class="beat">
-          <div class="t">Step 2</div>
-          <div class="c">
-            <h4>Come to Orientation</h4>
-            <p>Co-lead seats are announced live. The people in that room are who we choose from.</p>
-          </div>
-        </div>
-        <div class="beat">
-          <div class="t">Step 3</div>
-          <div class="c">
-            <h4>Applications open</h4>
-            <p>This page unlocks right after — come back and apply.</p>
-          </div>
-        </div>
+        <div class="beat"><div class="t">Step 1</div><div class="c"><h4>Join the club</h4><p>Two minutes with your university email. This is where the founding cohort forms.</p></div></div>
+        <div class="beat"><div class="t">Step 2</div><div class="c"><h4>Show up</h4><p>Come to the first workshop and build night. The people who turn up are who we choose from.</p></div></div>
+        <div class="beat"><div class="t">Step 3</div><div class="c"><h4>Apply</h4><p>This page unlocks when applications open. The date is announced in the group.</p></div></div>
       </div>
-
-      <a class="btn big" href="launch.html">Register here</a>
+      <a class="btn big" href="launch.html">Join the club<span aria-hidden="true">↗</span></a>
     </div>
 
     <form id="council-form" data-tsc-form="council" novalidate>
@@ -126,7 +99,7 @@
         <div class="field">
           <label for="phone">Phone or WhatsApp</label>
           <input id="phone" name="phone" type="tel" maxlength="24" autocomplete="tel">
-          <span class="hint">Optional — only used to schedule your interview.</span>
+          <span class="hint">Optional, only used to schedule your interview.</span>
         </div>
 
         <div class="field">
@@ -156,7 +129,7 @@
 
         <div class="field">
           <label for="branch">Branch or major <span class="req">*</span></label>
-          <input id="branch" name="branch" type="text" placeholder="Any branch — the council is not CS-only" required>
+          <input id="branch" name="branch" type="text" placeholder="Any branch, the council is not CS-only" required>
           <span class="err">Enter your branch or major.</span>
         </div>
 
@@ -167,7 +140,7 @@
             <option value="yes">Yes</option>
             <option value="no">No</option>
           </select>
-          <span class="hint">Council membership is open to every student — a "no" won't block your application, but it helps the board route it correctly.</span>
+          <span class="hint">Council membership is open to every student, a "no" won't block your application, but it helps the board route it correctly.</span>
           <span class="err">Let us know whether you're a Dual Degree Student.</span>
         </div>
       </fieldset>
@@ -202,9 +175,9 @@
           <label for="team_first">First-choice team <span class="req">*</span></label>
           <select id="team_first" name="team_first" required>
             <option value="">Select a team</option>
-            <option value="tech">Tech — builds and maintains the club's technical projects and skill sessions</option>
-            <option value="marketing">Marketing — brand, outreach, and recruitment across all four campuses</option>
-            <option value="operations">Operations — running events, logistics, and day-to-day coordination</option>
+            <option value="tech">Tech, builds and maintains the club's technical projects and skill sessions</option>
+            <option value="marketing">Marketing, brand, outreach, and recruitment across all four campuses</option>
+            <option value="operations">Operations, running events, logistics, and day-to-day coordination</option>
           </select>
           <span class="err">Select your first-choice team.</span>
         </div>
@@ -236,10 +209,10 @@
         <div class="field">
           <label for="experience_level">Technical level</label>
           <select id="experience_level" name="experience_level">
-            <option value="none">None — I've never written code</option>
-            <option value="some">Some — I've written a bit</option>
-            <option value="comfortable">Comfortable — I build things</option>
-            <option value="advanced">Advanced — I could teach a track</option>
+            <option value="none">None, I've never written code</option>
+            <option value="some">Some, I've written a bit</option>
+            <option value="comfortable">Comfortable, I build things</option>
+            <option value="advanced">Advanced, I could teach a track</option>
           </select>
           <span class="hint">Several teams need organisers, writers and designers more than they need coders.</span>
         </div>
@@ -251,7 +224,7 @@
         <div class="field">
           <label for="why_join">Why do you want this? <span class="req">*</span></label>
           <textarea id="why_join" name="why_join" rows="5" maxlength="1200" required
-            placeholder="What pulled you toward the council rather than just attending events? Be specific — 'I want to build my resume' is honest but tells us nothing about you."></textarea>
+            placeholder="What pulled you toward the council rather than just attending events? Be specific, 'I want to build my resume' is honest but tells us nothing about you."></textarea>
           <div class="counter" data-count-for="why_join"></div>
           <span class="hint">A few sentences minimum. We read this one first.</span>
           <span class="err">Please write at least a few sentences.</span>
@@ -260,7 +233,7 @@
         <div class="field">
           <label for="relevant_experience">What have you actually done that's relevant? <span class="req">*</span></label>
           <textarea id="relevant_experience" name="relevant_experience" rows="5" maxlength="1200" required
-            placeholder="Projects, events you've organised, clubs, teaching, design work, writing, anything you've shipped or run. Half-finished counts — say what happened and what you learned."></textarea>
+            placeholder="Projects, events you've organised, clubs, teaching, design work, writing, anything you've shipped or run. Half-finished counts, say what happened and what you learned."></textarea>
           <div class="counter" data-count-for="relevant_experience"></div>
           <span class="hint">Not a CV. One or two things you actually did, described plainly.</span>
           <span class="err">Describe at least one relevant thing you have done.</span>
@@ -276,13 +249,13 @@
         <div class="field">
           <label for="leadership_history">Have you led or organised anything before?</label>
           <textarea id="leadership_history" name="leadership_history" rows="3" maxlength="800"
-            placeholder="Optional — school or college roles, event teams, project leads. 'No, but here's why I'd be good at it' is a perfectly acceptable answer."></textarea>
+            placeholder="Optional, school or college roles, event teams, project leads. 'No, but here's why I'd be good at it' is a perfectly acceptable answer."></textarea>
           <div class="counter" data-count-for="leadership_history"></div>
         </div>
       </fieldset>
 
       <fieldset>
-        <legend>Links &amp; Orientation</legend>
+        <legend>Links</legend>
 
         <div class="field">
           <label for="portfolio_url">GitHub, portfolio or work sample</label>
@@ -301,10 +274,10 @@
           <div class="checkline">
             <input id="attending_launch" name="attending_launch" type="checkbox" checked>
             <label for="attending_launch">
-              Count me in for Orientation at my campus as well
+              Register me as a member too
             </label>
           </div>
-          <span class="hint">Council or not, you're welcome on the day. Ticking this registers you for it too.</span>
+          <span class="hint">Council or not, you're welcome at every session. Ticking this adds you to the members group as well.</span>
         </div>
       </fieldset>
 
@@ -336,60 +309,37 @@
     </form>
 
     <p style="margin-top:30px;color:var(--muted);font-size:15px">
-      Not sure about a seat yet? <a href="launch.html">Just register for Orientation →</a>
+      Not sure about a seat yet? <a href="launch.html">Just join the club →</a>
     </p>
   </div>
 </section>
 </main>
 
-<footer>
-  <div class="wrap">
-    <div class="f-col">
-      <h5>Council</h5>
-      <a href="index.html#programme">Programme</a>
-      <a href="index.html#council">Teams</a>
-      <a href="index.html#tiers">Membership</a>
-      <a href="launch.html">Orientation</a>
+<footer class="tfoot">
+  <div class="foot-grid">
+    <div>
+      <p class="foot-brand">Tech &amp; Skills Council</p>
+      <p class="foot-sub">Learn by building.</p>
     </div>
-    <div class="f-col">
-      <h5>Contact</h5>
+    <nav aria-label="Footer">
+      <a href="launch.html">Register</a>
+      <a href="council.html">Council</a>
+      <a href="programme.html">Full programme</a>
+      <a href="programme.html#conduct">Code of conduct</a>
+    </nav>
+    <nav aria-label="Contact and legal">
       <a href="mailto:techskillscouncil@gmail.com">techskillscouncil@gmail.com</a>
       <a href="https://github.com/tech-skills-council">GitHub</a>
       <a href="privacy.html">Privacy</a>
-      <a href="terms.html">Terms of use</a>
-    </div>
-    <p class="f-legal">
-      Tech &amp; Skills Council — an independent, cross-university technical council.
-      © <span id="year">2026</span> Tech &amp; Skills Council.
-    </p>
+      <a href="terms.html">Terms</a>
+    </nav>
   </div>
+  <p class="legal-line">An independent, cross-university club with equal governance across Anurag University, Chitkara University, Rajalakshmi Engineering College and Shiv Nadar University. © <span id="year">2026</span> Tech &amp; Skills Council.</p>
 </footer>
 
 <script src="config.js"></script>
 <script src="assets/js/main.js"></script>
-<script>
-  /* Council applications are opened and closed from config.js. Doing it here
-     rather than by deleting the form means reopening is a one-line change and
-     the form cannot drift out of date while it is hidden. */
-  (function () {
-    var cfg = window.TSC_CONFIG || {};
-    if (cfg.COUNCIL_APPLICATIONS_OPEN) return;
-
-    var form = document.getElementById('council-form');
-    var closed = document.getElementById('council-closed');
-    if (closed) closed.hidden = false;
-    if (form) {
-      form.hidden = true;
-      /* A hidden required field can block submission and confuses screen
-         readers, so clear the attribute while the form is out of use. */
-      form.querySelectorAll('[required]').forEach(function (el) { el.required = false; });
-    }
-    var intro = document.querySelector('.form-intro');
-    if (intro) intro.hidden = true;
-    var note = document.getElementById('council-note');
-    if (note) note.textContent = 'Applications open after Orientation \u2014 date announced on the night.';
-  })();
-</script>
+<script src="assets/js/council-gate.js"></script>
 <script src="assets/js/vendor/supabase-2.116.0.js"></script>
 <script src="assets/js/auth.js"></script>
 <script src="assets/js/forms.js"></script>

@@ -2,8 +2,9 @@
 <html lang="en" class="no-js">
 <head>
 <meta charset="utf-8">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; connect-src 'self' https://*.supabase.co https://challenges.cloudflare.com; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self'; connect-src 'self'; form-action 'self'">
 <title>Tech &amp; Skills Council · Learn by building</title>
 <meta name="description" content="A student-run tech club across Anurag University, Chitkara University, Rajalakshmi Engineering College and Shiv Nadar University. Workshops, build nights, skill tracks and hackathons. Every branch, every year, free.">
 <meta name="theme-color" content="#07050a">
@@ -14,19 +15,11 @@
 <meta property="og:url" content="https://tech-skills-council.github.io/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="preload" href="assets/fonts/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/cormorant-garamond-latin-500-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/fonts.css">
 <link rel="stylesheet" href="assets/css/home.css">
-<script>
-  (function (d) {
-    d.classList.remove('no-js'); d.classList.add('js');
-    var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (!still) d.classList.add('anim');
-    var seen = false; try { seen = sessionStorage.getItem('tsc.intro') === '1'; } catch (e) {}
-    if (!still && !seen) d.classList.add('intro-on');
-  })(document.documentElement);
-</script>
+<script src="assets/js/boot.js"></script>
 </head>
 <body>
 
@@ -69,6 +62,18 @@
   <a class="btn btn-sm magnetic" href="launch.html">Join<span aria-hidden="true">↗</span></a>
 </header>
 
+<nav class="rail" aria-label="Chapters">
+  <a href="#why" data-rail="01"><span>01</span><i>Why</i></a>
+  <a href="#run" data-rail="02"><span>02</span><i>Programme</i></a>
+  <a href="#campuses" data-rail="03"><span>03</span><i>Universities</i></a>
+  <a href="#tiers" data-rail="04"><span>04</span><i>Membership</i></a>
+  <a href="#council" data-rail="05"><span>05</span><i>Council</i></a>
+  <a href="#proof" data-rail="06"><span>06</span><i>What you keep</i></a>
+  <a href="#join" data-rail="07"><span>07</span><i>Join</i></a>
+  <a href="#faq" data-rail="08"><span>08</span><i>Questions</i></a>
+  <a href="#start" data-rail="09"><span>09</span><i>Start</i></a>
+</nav>
+
 <aside class="hud" aria-hidden="true">
   <span class="hud-n" id="hud-n">00</span>
   <span class="hud-l" id="hud-l">Arrival</span>
@@ -79,6 +84,7 @@
 
   <!-- hero -->
   <section class="hero" data-chapter="00" data-label="Arrival" aria-labelledby="hero-title">
+    <span class="fg fg0" aria-hidden="true">{</span><span class="fg fg1" aria-hidden="true">/</span>
     <span class="ghost" aria-hidden="true">BUILD</span>
     <p class="eyebrow">Four universities · One club</p>
     <h1 id="hero-title" class="display" data-split-hero>Learn by <em>building.</em></h1>
@@ -91,6 +97,7 @@
 
   <!-- 01 why -->
   <section class="chapter why" id="why" data-chapter="01" data-label="Why we exist" aria-labelledby="why-title">
+    <span class="fg fg0" aria-hidden="true">}</span>
     <span class="ghost" aria-hidden="true">HABIT</span>
     <div class="inner">
       <h2 id="why-title" class="statement" data-scrub-words>You don't suddenly become bad at tech. You just slowly stop doing it.</h2>
@@ -147,6 +154,7 @@
 
   <!-- 03 universities -->
   <section class="chapter campuses-sec" id="campuses" data-chapter="03" data-label="Four universities" aria-labelledby="campus-title">
+    <span class="fg fg0" aria-hidden="true"><</span><span class="fg fg1" aria-hidden="true">></span>
     <span class="ghost" aria-hidden="true">FOUR</span>
     <div class="inner">
       <h2 id="campus-title" class="sr-only">Partner universities</h2>
@@ -171,18 +179,21 @@
       <h2 id="tiers-title" class="display-2" data-split-words>Three tiers. <em>Each one earned.</em></h2>
       <div class="stack">
         <article class="tier">
+          <span class="tier-num" aria-hidden="true">01</span>
           <p class="tier-k">Tier 01</p>
           <h3>Learner</h3>
           <dl><div><dt>Entry</dt><dd>Active pathway status. Register and you're in.</dd></div>
               <div><dt>You get</dt><dd>Skill tracks, build nights and certification resources.</dd></div></dl>
         </article>
         <article class="tier">
+          <span class="tier-num" aria-hidden="true">02</span>
           <p class="tier-k">Tier 02</p>
           <h3>Builder</h3>
           <dl><div><dt>Entry</dt><dd>Finish one skill track and ship two reviewed projects in a semester.</dd></div>
               <div><dt>You get</dt><dd>A recognised title, priority for certification seats and mentorship, and a vote in board elections.</dd></div></dl>
         </article>
         <article class="tier">
+          <span class="tier-num" aria-hidden="true">03</span>
           <p class="tier-k">Tier 03</p>
           <h3>Lead</h3>
           <dl><div><dt>Entry</dt><dd>Nominated by the board from the strongest Builders.</dd></div>
@@ -211,6 +222,7 @@
 
   <!-- 06 recognition -->
   <section class="chapter proof-sec" id="proof" data-chapter="06" data-label="What you keep" aria-labelledby="proof-title">
+    <span class="fg fg0" aria-hidden="true">[</span>
     <span class="ghost" aria-hidden="true">PROOF</span>
     <div class="inner proof">
       <h2 id="proof-title" class="display-2" data-split-words>Proof, not <em>participation.</em></h2>
@@ -225,6 +237,7 @@
 
   <!-- 07 how to join -->
   <section class="chapter join-sec" id="join" data-chapter="07" data-label="How to join" aria-labelledby="join-title">
+    <span class="fg fg0" aria-hidden="true">]</span>
     <div class="inner">
       <h2 id="join-title" class="display-2" data-split-words>Two minutes <em>to get in.</em></h2>
       <div class="steps">
@@ -260,8 +273,15 @@
     </div>
   </section>
 
-  <!-- finale -->
-  <section class="finale" data-chapter="09" data-label="Start" aria-labelledby="final-title">
+  <!-- finale: manifesto -->
+  <section class="finale" id="start" data-chapter="09" data-label="Start" aria-labelledby="final-title">
+    <span class="fg fg0" aria-hidden="true">}</span>
+    <ol class="manifesto-lines">
+      <li data-mline>We build in public.</li>
+      <li data-mline>We finish what we start.</li>
+      <li data-mline>We teach what we just learned.</li>
+      <li data-mline>Nobody gets left alone at 1 AM.</li>
+    </ol>
     <h2 id="final-title" class="display" data-split-words>Start <em>building.</em></h2>
     <p class="manifesto" data-fade>Every branch. Every year. Free. Built by students across four universities, for whoever turns up first.</p>
     <a class="btn btn-xl magnetic" href="launch.html" data-fade>Join the club<span aria-hidden="true">↗</span></a>

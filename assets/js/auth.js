@@ -70,7 +70,7 @@
       panel.innerHTML =
         '<span class="auth-eyebrow">Members only</span>' +
         '<h3>Sign in to register</h3>' +
-        '<p>Orientation is open to pathway students for now. Sign in with your ' +
+        '<p>Membership is open to pathway students for now. Sign in with your ' +
         'university Google account and the form below unlocks.' +
         (DOMAINS.length
           ? ' Accepted addresses end in <b>' + domainList() + '</b>.'
@@ -165,7 +165,7 @@
       emailEl.setAttribute('aria-readonly', 'true');
       emailEl.classList.add('is-locked');
       var hint = emailEl.parentElement && emailEl.parentElement.querySelector('.hint');
-      if (hint) hint.textContent = 'Taken from your Google account — this is where the joining link goes.';
+      if (hint) hint.textContent = 'Taken from your Google account. Session links go to this address.';
     }
 
     var nameEl = form.querySelector('[name="full_name"]');

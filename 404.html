@@ -2,30 +2,30 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; connect-src 'self' https://*.supabase.co https://challenges.cloudflare.com; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self'; form-action 'self'">
 <meta name="description" content="That page does not exist. Return to the Tech &amp; Skills Council site.">
 <meta name="robots" content="noindex">
-<title>Not found — Tech &amp; Skills Council</title>
-<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="assets/css/main.css">
+<meta name="theme-color" content="#07050a">
+<title>Not found · Tech &amp; Skills Council</title>
+<!-- absolute paths: GitHub Pages serves this file for any missing URL, at any depth -->
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/css/fonts.css">
+<link rel="stylesheet" href="/assets/css/main.css">
+<link rel="stylesheet" href="/assets/css/night.css">
 </head>
 <body>
-<header class="hero" style="min-height:70vh;display:flex;align-items:center">
+<header class="hero" style="min-height:86vh;display:flex;align-items:center">
   <div class="wrap">
-    <span class="eyebrow">Error 404</span>
-    <h1 class="hero-title" style="font-size:clamp(44px,9vw,104px);margin:16px 0 20px">Nothing<span class="gold">here</span></h1>
-    <p class="hero-lede">That page doesn't exist — or it hasn't been built yet. Both are fixable.</p>
-    <div class="hero-cta">
-      <a class="btn big" href="index.html">Back to the council</a>
-      <a class="btn big ghost" href="enrol.html">Enrol</a>
+    <div class="hero-tag"><span class="tag gold">Error 404</span></div>
+    <h1 class="hero-title">Nothing <em>here.</em></h1>
+    <p class="hero-lede">That page doesn't exist, or it hasn't been built yet. Both are fixable.</p>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:34px">
+      <a class="btn big" href="/">Back to the site</a>
+      <a class="btn big ghost" href="/launch.html">Join the club</a>
     </div>
   </div>
 </header>
-<script src="config.js"></script>
-<script src="assets/js/main.js"></script>
 </body>
 </html>

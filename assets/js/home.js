@@ -106,17 +106,16 @@
       });
     }
 
-    // membership: cards pin and stack, each pushed back by the next
-    var cards = g.utils.toArray('.tier');
-    var top = function (i) { return 110 + i * 26; };
+    // membership: cards stack with CSS sticky. Each one lights up as it arrives;
+    // the ones underneath recede gently (no filters, so nothing turns black or clips).
+    var cards = g.utils.toArray('.tier'), stickTop = function (i) { return 100 + i * 28; };
     cards.forEach(function (card, i) {
-      if (i === cards.length - 1) return;
-      ST.create({ trigger: card, start: function () { return 'top ' + top(i) + 'px'; }, endTrigger: cards[cards.length - 1],
-        end: function () { return 'top ' + top(cards.length - 1) + 'px'; }, pin: true, pinSpacing: false });
-      g.to(card, { scale: 0.94 - (cards.length - 2 - i) * 0.02, filter: 'brightness(.55)', ease: 'none',
-        scrollTrigger: { trigger: cards[i + 1], start: 'top bottom', end: function () { return 'top ' + top(i + 1) + 'px'; }, scrub: true } });
+      card.style.setProperty('--i', i);
+      g.fromTo(card, { '--lit': 0 }, { '--lit': 1, ease: 'none',
+        scrollTrigger: { trigger: card, start: 'top 88%', end: function () { return 'top ' + (stickTop(i) + 60) + 'px'; }, scrub: true } });
+      if (i < cards.length - 1) g.to(card, { scale: 0.955, '--dim': 1, ease: 'none',
+        scrollTrigger: { trigger: cards[i + 1], start: 'top 75%', end: function () { return 'top ' + stickTop(i + 1) + 'px'; }, scrub: true } });
     });
-
 
     // hero split (animated in heroIn)
     var hero = document.querySelector('[data-split-hero]');
@@ -154,8 +153,8 @@
     // statement: each word brightens and sharpens as you read past it
     g.utils.toArray('[data-scrub-words]').forEach(function (el) {
       var s = split(el, 'words'); if (!s) return;
-      g.fromTo(s.words, { opacity: 0.1, filter: 'blur(3px)' }, {
-        opacity: 1, filter: 'blur(0px)', ease: 'none', stagger: 0.12,
+      g.fromTo(s.words, { opacity: 0.1 }, {
+        opacity: 1, ease: 'none', stagger: 0.12,
         scrollTrigger: { trigger: el, start: 'top 80%', end: 'bottom 40%', scrub: 0.6 }
       });
     });
@@ -170,14 +169,16 @@
     // chapter handoff: what you've read recedes and blurs as the next chapter takes over
     g.utils.toArray('.why .inner, .campuses-sec .inner, .council-sec .inner, .proof-sec .inner, .join-sec .inner').forEach(function (el) {
       g.to(el, { opacity: 0.3, filter: 'blur(4px)', y: -30, ease: 'none',
-        scrollTrigger: { trigger: el.parentElement, start: 'bottom 22%', end: 'bottom -10%', scrub: true } });
+        scrollTrigger: { trigger: el.parentElement, start: 'bottom 22%', end: 'bottom -10%', scrub: true,
+          onLeaveBack: function () { g.set(el, { clearProps: 'filter,opacity,transform' }); } } });
     });
 
     // universities: names ripple in letter by letter; lines skew with scroll speed
     g.utils.toArray('[data-campus]').forEach(function (el) {
       var s = split(el, 'words,chars'); g.set(el, { opacity: 1 }); if (!s) return;
       g.from(s.chars, { opacity: 0, yPercent: 70, filter: 'blur(8px)', duration: 0.9, ease: 'power3.out', stagger: 0.016,
-        scrollTrigger: { trigger: el, start: 'top 90%', once: true } });
+        scrollTrigger: { trigger: el, start: 'top 90%', once: true },
+        onComplete: function () { g.set(s.chars, { clearProps: 'filter' }); } });
     });
     var skewTo = g.quickTo('.campuses', 'skewY', { duration: 0.6, ease: 'power3' });
     ST.create({ trigger: '.campuses', start: 'top bottom', end: 'bottom top',
@@ -200,12 +201,25 @@
     if (path) g.fromTo(path, { strokeDasharray: 600, strokeDashoffset: 600 }, { strokeDashoffset: 0, ease: 'none',
       scrollTrigger: { trigger: '.steps', start: 'top 75%', end: 'bottom 55%', scrub: true } });
 
+    // foreground depth: marks travel faster than the page, like layers nearer the camera
+    g.utils.toArray('.fg').forEach(function (el, i) {
+      g.fromTo(el, { yPercent: 40 }, { yPercent: -80 - (i % 3) * 20, rotate: (i % 2 ? -1 : 1) * 12, ease: 'none',
+        scrollTrigger: { trigger: el.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } });
+    });
+
+    // manifesto: each line steps forward out of the dark as you reach it
+    g.utils.toArray('[data-mline]').forEach(function (el, i) {
+      g.fromTo(el, { opacity: 0.1, x: i % 2 ? 40 : -40 }, { opacity: 1, x: 0, ease: 'none',
+        scrollTrigger: { trigger: el, start: 'top 88%', end: 'top 55%', scrub: true } });
+    });
+
     // HUD: chapter number + label (scrambles on change) and overall progress
     var hn = document.getElementById('hud-n'), hl = document.getElementById('hud-l'), hb = document.getElementById('hud-bar');
     g.utils.toArray('[data-chapter]').forEach(function (sec) {
       ST.create({ trigger: sec, start: 'top 55%', end: 'bottom 55%', onToggle: function (s) {
         if (!s.isActive || !hn) return;
         hn.textContent = sec.getAttribute('data-chapter');
+        document.querySelectorAll('.rail a').forEach(function (r) { r.classList.toggle('on', r.getAttribute('data-rail') === sec.getAttribute('data-chapter')); });
         if (Scramble) g.to(hl, { duration: 0.7, scrambleText: { text: sec.getAttribute('data-label'), chars: 'upperCase', speed: 0.7 } });
         else hl.textContent = sec.getAttribute('data-label');
       } });
@@ -242,7 +256,8 @@
       if (Scramble) tl.to(eb, { duration: 1.3, scrambleText: { text: t, chars: '01/{}#_=+', speed: 0.5 }, ease: 'none' }, 0);
     }
     // 1. "Learn by" flips up out of the water, letter by letter, coming into focus
-    if (learnChars.length) tl.to(learnChars, { opacity: 1, yPercent: 0, rotationX: 0, filter: 'blur(0px)', duration: 1.5, stagger: 0.055 }, 0.05);
+    if (learnChars.length) tl.to(learnChars, { opacity: 1, yPercent: 0, rotationX: 0, filter: 'blur(0px)', duration: 1.5, stagger: 0.055,
+      onComplete: function () { g.set(learnChars, { clearProps: 'filter,transformPerspective' }); } }, 0.05);
     // 2. "building." arrives as code and compiles into letters, one character at a time
     var start = 0.55;
     buildChars.forEach(function (c, i) {
@@ -255,6 +270,8 @@
     // 3. once it compiles, light runs through it and the water answers
     tl.add(function () {
       buildChars.forEach(function (c, i) { c.textContent = buildText[i]; c.style.width = ''; c.style.textAlign = ''; });
+      // a leftover filter makes Chrome clip glyphs to their box, cutting the tails of g and y
+      g.set(heroChars, { clearProps: 'filter' });
       var em = document.querySelector('.hero h1 em');
       if (world && em) { var r = em.getBoundingClientRect(); world.pulse((r.left + r.width / 2) / window.innerWidth, 1 - (r.top + r.height * 0.7) / window.innerHeight, 2.2); }
     }, landed);
