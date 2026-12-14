@@ -338,7 +338,7 @@
         if (r.status === 403) {
           if (r.body && r.body.error === 'applications_closed') {
             say('bad', 'Council applications are closed at the moment. ' +
-                       'They open soon. Join the club and ' +
+                       'They open very soon. Join the club and ' +
                        'the date will be announced in the members group.');
             return;
           }
