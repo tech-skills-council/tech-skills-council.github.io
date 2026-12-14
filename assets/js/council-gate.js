@@ -18,5 +18,5 @@
     var intro = document.querySelector('.form-intro');
     if (intro) intro.hidden = true;
     var note = document.getElementById('council-note');
-    if (note) note.textContent = 'Applications open soon · the date is announced in the group';
+    if (note) note.textContent = 'Opening very soon · stay tuned for the date';
   })();
